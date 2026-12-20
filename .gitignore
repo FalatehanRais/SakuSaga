@@ -49,3 +49,6 @@ yarn-error.log*
 /graphify-out/
 .turbo/
 .eslintcache
+
+# internal notes (not published)
+/HANDOFF.local.md
