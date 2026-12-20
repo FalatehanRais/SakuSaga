@@ -14,6 +14,9 @@ sendiri. Tersedia dalam **Bahasa Indonesia dan English**.
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 
+**Live:** <https://sakusaga-ten.vercel.app> · **Coba tanpa daftar (mode demo):**
+<https://sakusaga-ten.vercel.app/demo>
+
 ---
 
 ## Daftar isi
@@ -188,7 +191,9 @@ Di Supabase Dashboard → **Authentication**:
 - **SMTP**: pasang custom SMTP (Resend/Brevo/SES/dll) sebelum publik. SMTP
   bawaan Supabase hanya mengirim ke alamat terdaftar pemilik project, jadi
   tamu umum tidak akan menerima email konfirmasi/reset.
-- **Password security**: aktifkan *Leaked password protection*.
+- **Password security**: aktifkan *Leaked password protection* bila project
+  berada di paket **Pro** ke atas (di paket Free opsi ini tidak tersedia;
+  aplikasi tetap menolak password di bawah 8 karakter).
 
 Restart `npm run dev` setelah mengubah env.
 
@@ -202,9 +207,9 @@ Restart `npm run dev` setelah mengubah env.
 2. Tambahkan **Environment Variables** untuk Production & Preview:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `NEXT_PUBLIC_SITE_URL` = URL produksi, mis. `https://sakusaga.vercel.app`
-     (wajib agar `sitemap.xml`, `robots.txt`, dan metadata OG tidak mengarah ke
-     `localhost`).
+   - `NEXT_PUBLIC_SITE_URL` = URL produksi Anda, mis.
+     `https://nama-app.vercel.app` (wajib agar `sitemap.xml`, `robots.txt`,
+     dan metadata OG tidak mengarah ke `localhost`).
 3. Deploy, lalu perbarui **Site URL** dan **Redirect URLs** Supabase ke domain
    produksi (`/auth/callback`, `/auth/recovery`).
 4. Uji alur nyata di domain produksi: daftar → konfirmasi email → login → catat
@@ -252,7 +257,7 @@ Tidak ada build step khusus; `npm run build` sudah dipakai Vercel secara default
 │  └─ fonts/geist-pixel-latin.woff2
 ├─ docs/screens/              # panduan screenshot
 ├─ middleware.ts              # refresh sesi + guard route
-├─ PRD.md / DESIGN.md / AGENTS.md / HANDOFF.md / README.md
+├─ PRD.md / DESIGN.md / AGENTS.md / README.md
 ```
 
 ---
@@ -355,7 +360,6 @@ npm run typecheck && npm run lint && npm run build
 - [PRD.md](PRD.md) — masalah, persona, scope MVP, spesifikasi fitur, metrik.
 - [DESIGN.md](DESIGN.md) — arah seni, token warna, tipografi, komponen, aksesibilitas.
 - [AGENTS.md](AGENTS.md) — konvensi kerja untuk kontributor & AI agent.
-- [HANDOFF.md](HANDOFF.md) — ringkasan kondisi repo untuk penerus.
 - [docs/screens/README.md](docs/screens/README.md) — panduan menyimpan screenshot.
 
 ---
