@@ -281,9 +281,11 @@ Tidak ada build step khusus; `npm run build` sudah dipakai Vercel secara default
 | Privasi & data | ✅ | Halaman `/privacy`, ekspor JSON `/settings/export`, hapus akun |
 | Mode demo tamu | ✅ | `/demo`, `/demo/exit`, cookie `sakusaga_demo` |
 
-Belum ada pengujian otomatis (unit/E2E). Semua alur tulis dengan sesi login
-nyata (klaim quest, feeding, recurring, klaim bos, toko, simpan profil, loop
-email reset password, hapus akun) perlu diuji end-to-end di staging/produksi.
+Belum ada pengujian otomatis (unit/E2E) di repo. Alur utama sudah diuji manual
+di production memakai akun sementara (login, transaksi, anggaran, target +
+setoran, hutang + bayar, tagihan rutin + catat sekarang, klaim quest, beri makan
+companion, simpan profil, ekspor JSON, hapus akun); pengujian otomatis tetap
+disarankan untuk perubahan berikutnya.
 
 ---
 
