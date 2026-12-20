@@ -498,7 +498,7 @@ export const id = {
     settingsConnected: "Terhubung",
     settingsNotConnected: "Belum terhubung",
     settingsSignout: "Keluar dari akun",
-    settingsSaved: "Perubahan disimpan (demo).",
+    settingsSaved: "Perubahan disimpan.",
     settingsDataTitle: "Data & akun",
     settingsExport: "Unduh data saya",
     settingsExportDesc:

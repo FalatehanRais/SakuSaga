@@ -39,6 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t.meta.title,
       description: t.meta.description,
       type: "website",
+      url: "/",
     },
   };
 }

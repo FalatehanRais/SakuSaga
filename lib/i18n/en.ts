@@ -501,7 +501,7 @@ export const en: Dictionary = {
     settingsConnected: "Connected",
     settingsNotConnected: "Not connected",
     settingsSignout: "Log out of account",
-    settingsSaved: "Changes saved (demo).",
+    settingsSaved: "Changes saved.",
     settingsDataTitle: "Data & account",
     settingsExport: "Download my data",
     settingsExportDesc:
