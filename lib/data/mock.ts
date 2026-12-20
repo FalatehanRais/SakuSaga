@@ -1,0 +1,488 @@
+import type {
+  Achievement,
+  Boss,
+  Budget,
+  Category,
+  Companion,
+  Debt,
+  Goal,
+  MonthlySummary,
+  Player,
+  Quest,
+  RecurringRule,
+  SpendingPoint,
+  Transaction,
+} from "@/lib/types/finance";
+
+export const categories: Category[] = [
+  {
+    id: "food",
+    name: { id: "Makan & Minum", en: "Food & Drink" },
+    icon: "utensils",
+    color: "#d06a4f",
+    type: "expense",
+  },
+  {
+    id: "transport",
+    name: { id: "Transportasi", en: "Transport" },
+    icon: "transport",
+    color: "#4f93b8",
+    type: "expense",
+  },
+  {
+    id: "home",
+    name: { id: "Tempat Tinggal", en: "Housing" },
+    icon: "home",
+    color: "#e3ad45",
+    type: "expense",
+  },
+  {
+    id: "fun",
+    name: { id: "Hiburan", en: "Entertainment" },
+    icon: "gamepad",
+    color: "#9a7cc0",
+    type: "expense",
+  },
+  {
+    id: "health",
+    name: { id: "Kesehatan", en: "Health" },
+    icon: "heart",
+    color: "#8fa94e",
+    type: "expense",
+  },
+  {
+    id: "shopping",
+    name: { id: "Belanja", en: "Shopping" },
+    icon: "shopping",
+    color: "#d98b4f",
+    type: "expense",
+  },
+  {
+    id: "salary",
+    name: { id: "Gaji", en: "Salary" },
+    icon: "briefcase",
+    color: "#5fc4bf",
+    type: "income",
+  },
+  {
+    id: "freelance",
+    name: { id: "Freelance", en: "Freelance" },
+    icon: "zap",
+    color: "#7fb6d9",
+    type: "income",
+  },
+];
+
+export const player: Player = {
+  name: "Arka",
+  totalXp: 1860,
+  gold: 1240,
+  streak: 12,
+};
+
+export const summary: MonthlySummary = {
+  balance: 4_250_000,
+  income: 8_500_000,
+  expense: 4_250_000,
+  savings: 1_200_000,
+  balanceChange: 0.064,
+  incomeChange: 0.125,
+  expenseChange: -0.042,
+  savingsChange: 0.081,
+};
+
+export const budgets: Budget[] = [
+  { categoryId: "food", limit: 1_500_000, spent: 1_180_000 },
+  { categoryId: "transport", limit: 600_000, spent: 310_000 },
+  { categoryId: "home", limit: 2_000_000, spent: 2_000_000 },
+  { categoryId: "fun", limit: 700_000, spent: 640_000 },
+  { categoryId: "health", limit: 500_000, spent: 120_000 },
+  { categoryId: "shopping", limit: 500_000, spent: 185_000 },
+];
+
+export const transactions: Transaction[] = [
+  {
+    id: "trx-1",
+    date: "2026-12-18",
+    note: { id: "Nasi padang + es teh", en: "Nasi padang + iced tea" },
+    categoryId: "food",
+    type: "expense",
+    amount: 45_000,
+  },
+  {
+    id: "trx-2",
+    date: "2026-12-18",
+    note: { id: "Ojek online ke kantor", en: "Ride-hailing to the office" },
+    categoryId: "transport",
+    type: "expense",
+    amount: 23_000,
+  },
+  {
+    id: "trx-3",
+    date: "2026-12-17",
+    note: { id: "Gaji bulan Desember", en: "December salary" },
+    categoryId: "salary",
+    type: "income",
+    amount: 8_500_000,
+  },
+  {
+    id: "trx-4",
+    date: "2026-12-16",
+    note: { id: "Sewa kos", en: "Room rent" },
+    categoryId: "home",
+    type: "expense",
+    amount: 2_000_000,
+  },
+  {
+    id: "trx-5",
+    date: "2026-12-15",
+    note: { id: "Game pass + kopi", en: "Game pass + coffee" },
+    categoryId: "fun",
+    type: "expense",
+    amount: 149_000,
+  },
+  {
+    id: "trx-6",
+    date: "2026-12-14",
+    note: { id: "Sepatu lari", en: "Running shoes" },
+    categoryId: "shopping",
+    type: "expense",
+    amount: 185_000,
+  },
+  {
+    id: "trx-7",
+    date: "2026-12-13",
+    note: { id: "Vitamin mingguan", en: "Weekly vitamins" },
+    categoryId: "health",
+    type: "expense",
+    amount: 75_000,
+  },
+  {
+    id: "trx-8",
+    date: "2026-12-12",
+    note: { id: "Makan malam tim", en: "Team dinner" },
+    categoryId: "food",
+    type: "expense",
+    amount: 95_000,
+  },
+];
+
+export const goals: Goal[] = [
+  {
+    id: "goal-1",
+    name: { id: "Dana Darurat", en: "Emergency Fund" },
+    target: 20_000_000,
+    saved: 12_400_000,
+    deadline: "2027-06-30",
+    icon: "shield",
+    status: "active",
+  },
+  {
+    id: "goal-2",
+    name: { id: "Liburan Jepang", en: "Japan Trip" },
+    target: 35_000_000,
+    saved: 8_500_000,
+    deadline: "2027-12-15",
+    icon: "plane",
+    status: "active",
+  },
+  {
+    id: "goal-3",
+    name: { id: "Laptop Baru", en: "New Laptop" },
+    target: 18_000_000,
+    saved: 17_200_000,
+    deadline: "2027-02-01",
+    icon: "laptop",
+    status: "active",
+  },
+];
+
+export const debts: Debt[] = [
+  {
+    id: "debt-1",
+    counterparty: "Bagas",
+    note: { id: "Pinjam buat servis motor", en: "Borrowed for motorbike service" },
+    direction: "payable",
+    amount: 250_000,
+    paid: 100_000,
+    dueDate: "2027-01-10",
+    status: "active",
+  },
+  {
+    id: "debt-2",
+    counterparty: "Nadia",
+    note: { id: "Patungan konser", en: "Concert split bill" },
+    direction: "receivable",
+    amount: 500_000,
+    paid: 0,
+    dueDate: "2026-12-28",
+    status: "active",
+  },
+  {
+    id: "debt-3",
+    counterparty: "Kos",
+    note: { id: "Sewa 3 bulan", en: "3 months rent" },
+    direction: "payable",
+    amount: 1_500_000,
+    paid: 1_500_000,
+    dueDate: "2026-12-01",
+    status: "settled",
+  },
+];
+
+export const recurringRules: RecurringRule[] = [
+  {
+    id: "rec-1",
+    description: "Listrik & air",
+    amount: 450_000,
+    type: "expense",
+    frequency: "monthly",
+    nextRunOn: "2026-12-15",
+    active: true,
+    category: categories.find((category) => category.id === "home") ?? null,
+  },
+  {
+    id: "rec-2",
+    description: "Langganan musik",
+    amount: 55_000,
+    type: "expense",
+    frequency: "monthly",
+    nextRunOn: "2026-12-20",
+    active: true,
+    category: categories.find((category) => category.id === "fun") ?? null,
+  },
+];
+
+export const quests: Quest[] = [
+  {
+    id: "quest-1",
+    title: { id: "Catat 3 transaksi", en: "Log 3 transactions" },
+    description: {
+      id: "Setiap catatan adalah serangan ke Raja Boros.",
+      en: "Every entry is a strike against the Overspend King.",
+    },
+    type: "daily",
+    current: 2,
+    target: 3,
+    rewardXp: 15,
+    rewardGold: 5,
+    claimed: false,
+  },
+  {
+    id: "quest-2",
+    title: { id: "Hemat hari ini", en: "Save today" },
+    description: {
+      id: "Tidak ada jajan impulsif sampai matahari terbenam.",
+      en: "No impulse purchases until sunset.",
+    },
+    type: "daily",
+    current: 1,
+    target: 1,
+    rewardXp: 30,
+    rewardGold: 10,
+    claimed: false,
+  },
+  {
+    id: "quest-3",
+    title: { id: "Cek anggaran", en: "Check your budget" },
+    description: {
+      id: "Buka papan anggaran dan pastikan semuanya aman.",
+      en: "Open the budget board and make sure everything is safe.",
+    },
+    type: "daily",
+    current: 0,
+    target: 1,
+    rewardXp: 10,
+    rewardGold: 5,
+    claimed: false,
+  },
+  {
+    id: "quest-4",
+    title: { id: "Masak 5 kali", en: "Cook 5 times" },
+    description: {
+      id: "Pedang terbaik adalah dapur sendiri.",
+      en: "The best sword is your own kitchen.",
+    },
+    type: "weekly",
+    current: 3,
+    target: 5,
+    rewardXp: 80,
+    rewardGold: 25,
+    claimed: false,
+  },
+  {
+    id: "quest-5",
+    title: {
+      id: "Tabung 10% pemasukan",
+      en: "Save 10% of income",
+    },
+    description: {
+      id: "Pindahkan koin ke peti tabungan sebelum tergoda.",
+      en: "Move coins to the savings chest before temptation hits.",
+    },
+    type: "weekly",
+    current: 1,
+    target: 1,
+    rewardXp: 100,
+    rewardGold: 30,
+    claimed: false,
+  },
+  {
+    id: "quest-6",
+    title: { id: "Audit langganan", en: "Audit subscriptions" },
+    description: {
+      id: "Cek langganan yang tidak terpakai dan hentikan.",
+      en: "Review unused subscriptions and cancel them.",
+    },
+    type: "weekly",
+    current: 0,
+    target: 1,
+    rewardXp: 40,
+    rewardGold: 15,
+    claimed: false,
+  },
+];
+
+export const achievements: Achievement[] = [
+  {
+    id: "ach-1",
+    name: { id: "Langkah Pertama", en: "First Steps" },
+    description: {
+      id: "Catat transaksi pertamamu.",
+      en: "Log your first transaction.",
+    },
+    icon: "star",
+    rarity: "common",
+    unlocked: true,
+    progress: 1,
+    target: 1,
+  },
+  {
+    id: "ach-2",
+    name: { id: "Streak 7 Hari", en: "7-Day Streak" },
+    description: {
+      id: "Catat aktivitas 7 hari berturut-turut.",
+      en: "Stay active 7 days in a row.",
+    },
+    icon: "flame",
+    rarity: "rare",
+    unlocked: true,
+    progress: 7,
+    target: 7,
+  },
+  {
+    id: "ach-3",
+    name: { id: "Kolektor Koin", en: "Coin Collector" },
+    description: {
+      id: "Kumpulkan 1.000 gold.",
+      en: "Collect 1,000 gold.",
+    },
+    icon: "coins",
+    rarity: "common",
+    unlocked: true,
+    progress: 1240,
+    target: 1000,
+  },
+  {
+    id: "ach-4",
+    name: { id: "Pembunuh Bos", en: "Boss Slayer" },
+    description: {
+      id: "Kalahkan Raja Boros satu kali.",
+      en: "Defeat the Overspend King once.",
+    },
+    icon: "swords",
+    rarity: "epic",
+    unlocked: false,
+    progress: 0,
+    target: 1,
+  },
+  {
+    id: "ach-5",
+    name: { id: "Tabungan 10 Juta", en: "10 Million Saved" },
+    description: {
+      id: "Kumpulkan tabungan 10 juta rupiah.",
+      en: "Save 10 million rupiah.",
+    },
+    icon: "piggy-bank",
+    rarity: "rare",
+    unlocked: true,
+    progress: 12_400_000,
+    target: 10_000_000,
+  },
+  {
+    id: "ach-6",
+    name: { id: "Tanpa Jajan 7 Hari", en: "No Takeout 7 Days" },
+    description: {
+      id: "Tahan godaan jajan selama 7 hari.",
+      en: "Resist takeout for 7 days.",
+    },
+    icon: "shield",
+    rarity: "common",
+    unlocked: false,
+    progress: 4,
+    target: 7,
+  },
+  {
+    id: "ach-7",
+    name: { id: "Pahlawan Anggaran", en: "Budget Hero" },
+    description: {
+      id: "Selesaikan 3 bulan di bawah anggaran.",
+      en: "Finish 3 months under budget.",
+    },
+    icon: "trophy",
+    rarity: "epic",
+    unlocked: false,
+    progress: 2,
+    target: 3,
+  },
+  {
+    id: "ach-8",
+    name: { id: "Level 10", en: "Level 10" },
+    description: {
+      id: "Naikkan hero-mu ke Level 10.",
+      en: "Raise your hero to Level 10.",
+    },
+    icon: "crown",
+    rarity: "epic",
+    unlocked: false,
+    progress: 8,
+    target: 10,
+  },
+];
+
+export const companion: Companion = {
+  name: "Koin",
+  species: "slime",
+  level: 3,
+  mood: 88,
+  energy: 72,
+  bond: 64,
+};
+
+export const boss: Boss = {
+  name: { id: "Raja Boros", en: "Overspend King" },
+  maxHp: 6_000_000,
+  hp: 2_770_000,
+  daysLeft: 12,
+  rewardXp: 500,
+  rewardGold: 150,
+};
+
+export const spendingSeries: SpendingPoint[] = [
+  { date: "2026-11-23", income: 0, expense: 120_000 },
+  { date: "2026-11-24", income: 0, expense: 85_000 },
+  { date: "2026-11-25", income: 250_000, expense: 0 },
+  { date: "2026-11-26", income: 0, expense: 240_000 },
+  { date: "2026-11-27", income: 0, expense: 95_000 },
+  { date: "2026-11-28", income: 400_000, expense: 300_000 },
+  { date: "2026-11-29", income: 0, expense: 0 },
+  { date: "2026-11-30", income: 0, expense: 150_000 },
+  { date: "2026-12-01", income: 8_500_000, expense: 2_000_000 },
+  { date: "2026-12-02", income: 0, expense: 210_000 },
+  { date: "2026-12-03", income: 0, expense: 450_000 },
+  { date: "2026-12-04", income: 150_000, expense: 180_000 },
+  { date: "2026-12-05", income: 0, expense: 230_000 },
+  { date: "2026-12-06", income: 0, expense: 68_000 },
+];
+
+export const recentTransactions = transactions.slice(0, 6);
