@@ -20,10 +20,11 @@ const USER_TABLES = [
   "boss_battles",
   "xp_events",
   "companion_items",
+  "companions",
 ] as const;
 
 /** Tables whose primary key is the user id. */
-const ID_TABLES = ["profiles", "companions"] as const;
+const ID_TABLES = ["profiles"] as const;
 
 export async function GET() {
   if (!isSupabaseConfigured || (await isDemoMode())) {

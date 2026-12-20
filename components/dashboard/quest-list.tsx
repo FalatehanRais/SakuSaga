@@ -44,7 +44,9 @@ export function QuestList({
     quests.filter((quest) => quest.claimed).map((quest) => quest.id),
   );
   const [pending, setPending] = useState<string | null>(null);
-  const [timeLeft, setTimeLeft] = useState(formatTimeLeft());
+  // Computed on the client after hydration: the server timezone/clock differs
+  // from the browser's, so rendering this during SSR triggers a mismatch.
+  const [timeLeft, setTimeLeft] = useState<string | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -88,7 +90,7 @@ export function QuestList({
             </p>
           </div>
           <span className="pixel-chip text-[0.55rem]" aria-live="polite" aria-atomic="true">
-            {t.dashboard.questsReset} {timeLeft}
+            {t.dashboard.questsReset} {timeLeft ?? "--:--"}
           </span>
         </div>
 
