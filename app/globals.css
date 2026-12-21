@@ -281,11 +281,6 @@
       var(--panel-inset, none);
   }
 
-  .motion-pause:hover,
-  .motion-pause:focus-within {
-    animation-play-state: paused;
-  }
-
   .pixel-inset {
     border: 3px solid var(--pixel-shadow);
     border-radius: 2px;
@@ -763,6 +758,17 @@
   }
 }
 
+@keyframes header-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes intro-exit {
   from {
     transform: translateY(0);
@@ -835,6 +841,29 @@
   }
 }
 
+/* Landing motion: visible by default; JS adds .landing-live / .is-revealed. */
+.landing-live .hero-rise {
+  animation: rise-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.landing-live .site-header-drop {
+  animation: header-drop 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+[data-reveal].is-revealed {
+  animation: rise-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Unlayered so pause wins over Tailwind's animate-* shorthand utilities. */
+.motion-pause:hover,
+.motion-pause:focus-within,
+[data-ambient][data-paused="true"],
+.landing-page-hidden [data-ambient],
+.ambient-host:hover [data-ambient],
+.ambient-host:focus-within [data-ambient] {
+  animation-play-state: paused;
+}
+
 /* Solid scrims over modals/sheets; keep pixel UI free of glass blur. */
 [data-slot="dialog-overlay"],
 [data-slot="sheet-overlay"],
@@ -860,10 +889,20 @@
   .animate-shimmer,
   .animate-pulse-soft,
   .animate-rise,
+  .hero-rise,
+  .site-header-drop,
+  [data-reveal].is-revealed,
   .xp-fill,
   .hp-fill,
   .companion-feed-burst {
     animation: none !important;
+  }
+
+  /* Tailwind v4 translate/rotate/scale use individual properties, not transform. */
+  .motion-reduce\:transform-none {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
   }
 
   .site-intro {

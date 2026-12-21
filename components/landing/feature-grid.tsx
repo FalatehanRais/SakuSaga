@@ -51,15 +51,21 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
         className="pixel-grid-bg absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
       />
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          align="left"
-          eyebrow={t.landing.featuresEyebrow}
-          title={t.landing.featuresTitle}
-          description={t.landing.featuresSubtitle}
-        />
+        <div data-reveal>
+          <SectionHeading
+            align="left"
+            eyebrow={t.landing.featuresEyebrow}
+            title={t.landing.featuresTitle}
+            description={t.landing.featuresSubtitle}
+          />
+        </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <article className="pixel-panel-dark pixel-panel-3d group relative flex flex-col overflow-hidden p-5 sm:p-7">
+          <article
+            data-reveal
+            style={{ animationDelay: "60ms" }}
+            className="pixel-panel-dark pixel-panel-3d group relative flex flex-col overflow-hidden p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none sm:p-7"
+          >
             <div className="flex items-start justify-between gap-4">
               <span className="banner banner-red text-[0.6rem]">
                 {t.landing.featuredBossLabel}
@@ -118,10 +124,12 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
           </article>
 
           <div className="grid content-start gap-5 sm:grid-cols-2">
-            {secondaryFeatures.map((feature) => (
+            {secondaryFeatures.map((feature, index) => (
               <article
                 key={feature.title}
-                className="pixel-panel group flex flex-col p-5 transition-colors duration-150 hover:border-gold/70"
+                data-reveal
+                style={{ animationDelay: `${100 + index * 55}ms` }}
+                className="pixel-panel group flex flex-col p-5 transition-[transform,border-color] duration-150 hover:-translate-y-1 hover:border-gold/70 motion-reduce:transform-none"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="grid size-10 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:-rotate-3 motion-reduce:transform-none">
@@ -142,7 +150,11 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
           </div>
         </div>
 
-        <article className="pixel-panel-teal pixel-panel-3d group relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 sm:flex-row sm:items-center sm:p-6">
+        <article
+          data-reveal
+          style={{ animationDelay: "80ms" }}
+          className="pixel-panel-teal pixel-panel-3d group relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none sm:flex-row sm:items-center sm:p-6"
+        >
           <div className="min-w-0 flex-1">
             <h3 className="flex items-center gap-2 font-heading text-lg">
               <Egg

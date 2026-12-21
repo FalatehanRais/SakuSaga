@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+import { INTRO_EXIT_EVENT } from "@/components/landing/intro-event";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { cn } from "@/lib/utils";
 
@@ -23,20 +24,34 @@ export function SiteIntro({
 }) {
   const [phase, setPhase] = useState<IntroPhase>("playing");
   const overlayRef = useRef<HTMLDivElement>(null);
+  const exitAnnounced = useRef(false);
 
-  // CSS owns the auto-dismiss timing (no-JS fallback); JS only cleans up.
+  const announceExit = useCallback(() => {
+    if (exitAnnounced.current) return;
+    exitAnnounced.current = true;
+    document.documentElement.dataset.intro = "exiting";
+    window.dispatchEvent(new Event(INTRO_EXIT_EVENT));
+  }, []);
+
+  // CSS owns the auto-dismiss timing (no-JS fallback); JS only cleans up
+  // and hands off to the landing entrance at the same moment.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("gone");
+      announceExit();
       return;
     }
 
-    const fallback = window.setTimeout(
-      () => setPhase("gone"),
-      HOLD_MS + EXIT_MS + 500,
-    );
-    return () => window.clearTimeout(fallback);
-  }, []);
+    const handoff = window.setTimeout(announceExit, HOLD_MS);
+    const fallback = window.setTimeout(() => {
+      announceExit();
+      setPhase("gone");
+    }, HOLD_MS + EXIT_MS + 500);
+    return () => {
+      window.clearTimeout(handoff);
+      window.clearTimeout(fallback);
+    };
+  }, [announceExit]);
 
   useEffect(() => {
     if (phase !== "playing") return;
@@ -45,10 +60,11 @@ export function SiteIntro({
       const element = overlayRef.current;
       if (!element || getComputedStyle(element).transform !== "none") return;
       setPhase("leaving");
+      announceExit();
     };
     window.addEventListener("keydown", skip);
     return () => window.removeEventListener("keydown", skip);
-  }, [phase]);
+  }, [phase, announceExit]);
 
   useEffect(() => {
     if (phase !== "leaving") return;
@@ -64,6 +80,7 @@ export function SiteIntro({
     // Let the auto-exit finish instead of snapping it back to the top.
     if (!element || getComputedStyle(element).transform !== "none") return;
     setPhase("leaving");
+    announceExit();
   };
 
   return (
@@ -76,6 +93,7 @@ export function SiteIntro({
           event.target === event.currentTarget &&
           event.animationName === "intro-exit"
         ) {
+          announceExit();
           setPhase("gone");
         }
       }}

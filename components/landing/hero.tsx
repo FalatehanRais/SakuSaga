@@ -21,14 +21,14 @@ export function Hero({ t }: { t: Dictionary }) {
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:pt-16 lg:pb-24">
         <div className="flex min-w-0 flex-col items-start">
-          <span className="pixel-chip mb-6 animate-rise">
+          <span className="pixel-chip hero-rise mb-6">
             <span aria-hidden className="size-2 bg-success" />
             {t.landing.badge}
           </span>
 
           <h1
-            className="animate-rise text-[clamp(1.95rem,9.5vw,2.6rem)] leading-[1.04] font-bold tracking-tight text-balance sm:text-6xl xl:text-7xl"
-            style={{ animationDelay: "40ms" }}
+            className="hero-rise text-[clamp(1.95rem,9.5vw,2.6rem)] leading-[1.04] font-bold tracking-tight text-balance sm:text-6xl xl:text-7xl"
+            style={{ animationDelay: "50ms" }}
           >
             <span className="block text-foreground">{t.landing.titleLine1}</span>
             <span className="block text-gold text-pixel-shadow">
@@ -37,15 +37,15 @@ export function Hero({ t }: { t: Dictionary }) {
           </h1>
 
           <p
-            className="mt-6 max-w-xl animate-rise text-base text-pretty text-muted-foreground sm:text-lg"
-            style={{ animationDelay: "80ms" }}
+            className="mt-6 max-w-xl hero-rise text-base text-pretty text-muted-foreground sm:text-lg"
+            style={{ animationDelay: "100ms" }}
           >
             {t.landing.subtitle}
           </p>
 
           <div
-            className="mt-8 flex animate-rise flex-wrap items-center gap-3"
-            style={{ animationDelay: "120ms" }}
+            className="mt-8 flex hero-rise flex-wrap items-center gap-3"
+            style={{ animationDelay: "150ms" }}
           >
             <Button asChild size="lg" className="group">
               <Link href="/register">
@@ -68,8 +68,8 @@ export function Hero({ t }: { t: Dictionary }) {
           </div>
 
           <dl
-            className="mt-10 grid w-full max-w-xl animate-rise gap-2 sm:grid-cols-3 sm:gap-4"
-            style={{ animationDelay: "160ms" }}
+            className="mt-10 grid w-full max-w-xl hero-rise gap-2 sm:grid-cols-3 sm:gap-4"
+            style={{ animationDelay: "200ms" }}
           >
             {facts.map(([value, label]) => (
               <div
@@ -87,7 +87,11 @@ export function Hero({ t }: { t: Dictionary }) {
           </dl>
         </div>
 
-        <figure className="relative mx-auto w-full min-w-0 max-w-[480px] lg:[transform:perspective(1200px)_rotateY(-5deg)_rotateX(2deg)]">
+        <div
+          className="ambient-host hero-rise mx-auto w-full min-w-0 max-w-[480px]"
+          style={{ animationDelay: "120ms" }}
+        >
+          <figure className="relative w-full lg:[transform:perspective(1200px)_rotateY(-5deg)_rotateX(2deg)]">
           <figcaption className="pixel-chip absolute -top-3 right-3 z-20 border-gold text-gold shadow-pixel-sm">
             {t.landing.sampleLabel}
           </figcaption>
@@ -188,7 +192,8 @@ export function Hero({ t }: { t: Dictionary }) {
 
           <div
             aria-hidden
-            className="motion-pause pointer-events-none absolute inset-0 z-20 animate-float-slow"
+            data-ambient
+            className="pointer-events-none absolute inset-0 z-20 animate-float-slow"
           >
             <PixelSprite
               name="star"
@@ -201,7 +206,8 @@ export function Hero({ t }: { t: Dictionary }) {
               className="absolute -right-5 bottom-1/4 drop-shadow-[3px_3px_0_rgba(0,0,0,0.45)]"
             />
           </div>
-        </figure>
+          </figure>
+        </div>
       </div>
     </section>
   );

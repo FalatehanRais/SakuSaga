@@ -8,15 +8,21 @@ export function Mechanics({ t }: { t: Dictionary }) {
   return (
     <section className="relative py-20 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          align="left"
-          eyebrow={t.landing.mechanicsEyebrow}
-          title={t.landing.mechanicsTitle}
-          description={t.landing.mechanicsSubtitle}
-        />
+        <div data-reveal>
+          <SectionHeading
+            align="left"
+            eyebrow={t.landing.mechanicsEyebrow}
+            title={t.landing.mechanicsTitle}
+            description={t.landing.mechanicsSubtitle}
+          />
+        </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-12">
-          <article className="pixel-panel pixel-panel-3d group flex flex-col overflow-hidden p-5 sm:p-6 lg:col-span-7">
+          <article
+            data-reveal
+            style={{ animationDelay: "60ms" }}
+            className="pixel-panel pixel-panel-3d group flex flex-col overflow-hidden p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none sm:p-6 lg:col-span-7"
+          >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="inline-flex items-center gap-2 font-heading text-[0.6rem] tracking-[0.16em] text-parchment-muted uppercase">
@@ -56,7 +62,11 @@ export function Mechanics({ t }: { t: Dictionary }) {
           </article>
 
           <div className="grid gap-5 lg:col-span-5">
-            <article className="pixel-panel group flex flex-col p-5">
+            <article
+              data-reveal
+              style={{ animationDelay: "110ms" }}
+              className="pixel-panel group flex flex-col p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none"
+            >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-heading text-base text-parchment-ink">
                   {t.landing.mechGoldTitle}
@@ -84,7 +94,11 @@ export function Mechanics({ t }: { t: Dictionary }) {
               </p>
             </article>
 
-            <article className="pixel-panel-dark pixel-panel-3d group flex flex-col p-5">
+            <article
+              data-reveal
+              style={{ animationDelay: "160ms" }}
+              className="pixel-panel-dark pixel-panel-3d group flex flex-col p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none"
+            >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-heading text-base text-foreground">
                   {t.landing.mechStreakTitle}

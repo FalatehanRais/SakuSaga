@@ -266,7 +266,7 @@ Tidak ada build step khusus; `npm run build` sudah dipakai Vercel secara default
 
 | Area | Status | Catatan |
 | --- | --- | --- |
-| Design system & landing | ✅ | Token pixel-art, landing editorial (intro singkat yang bisa dilewati, hero 3D preview, bento fitur, sticky how-it-works, micro-animation hover), header solid, toggle bahasa di mobile, responsive 360–1280, OG image, sitemap, robots |
+| Design system & landing | ✅ | Token pixel-art, landing editorial (intro singkat yang bisa dilewati, hero 3D preview, entrance hero bertahap setelah intro, scroll reveal `data-reveal`, ambient pause offscreen/hover/tab, bento fitur, sticky how-it-works, micro-animation hover), header solid, toggle bahasa di mobile, responsive 360–1280, OG image, sitemap, robots |
 | Dashboard & halaman UI | ✅ | Dashboard, transaksi, anggaran, target, hutang, rutin, quest, pencapaian, companion |
 | i18n ID/EN | ✅ | Dictionary bertipe; `en.ts` wajib memenuhi `Dictionary` |
 | Auth email/password | ✅ | Register, login, callback, lupa/reset password |

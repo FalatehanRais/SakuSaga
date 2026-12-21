@@ -9,7 +9,10 @@ export function CtaBanner({ t }: { t: Dictionary }) {
   return (
     <section className="pb-20 sm:pb-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="pixel-panel-dark pixel-panel-3d group relative overflow-hidden">
+        <div
+          className="pixel-panel-dark pixel-panel-3d ambient-host group relative overflow-hidden"
+          data-reveal
+        >
           <div
             aria-hidden
             className="pixel-grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_right,black,transparent_72%)]"
@@ -46,11 +49,16 @@ export function CtaBanner({ t }: { t: Dictionary }) {
               <div className="pixel-panel relative z-10 translate-x-2 px-4 py-3 shadow-pixel-lg transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transform-none">
                 <PixelSprite name="chest" size={112} className="pixelated" />
               </div>
-              <PixelSprite
-                name="coin"
-                size={34}
-                className="absolute top-2 left-2 z-20 animate-float-slow motion-pause drop-shadow-[3px_3px_0_rgba(0,0,0,0.45)]"
-              />
+              <span
+                data-ambient
+                className="pointer-events-none absolute top-2 left-2 z-20 animate-float-slow"
+              >
+                <PixelSprite
+                  name="coin"
+                  size={34}
+                  className="drop-shadow-[3px_3px_0_rgba(0,0,0,0.45)]"
+                />
+              </span>
               <PixelSprite
                 name="coin"
                 size={24}

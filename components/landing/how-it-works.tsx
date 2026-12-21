@@ -40,23 +40,29 @@ export function HowItWorks({ t }: { t: Dictionary }) {
     >
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14">
         <div className="lg:sticky lg:top-24">
-          <SectionHeading
-            align="left"
-            eyebrow={t.landing.howEyebrow}
-            title={t.landing.howTitle}
-            description={t.landing.howSubtitle}
-          />
-          <div className="mt-6">
-            <Button asChild variant="secondary">
-              <Link href="/demo">
-                <Gamepad2 aria-hidden />
-                {t.landing.ctaSecondary}
-              </Link>
-            </Button>
+          <div data-reveal>
+            <SectionHeading
+              align="left"
+              eyebrow={t.landing.howEyebrow}
+              title={t.landing.howTitle}
+              description={t.landing.howSubtitle}
+            />
+            <div className="mt-6">
+              <Button asChild variant="secondary">
+                <Link href="/demo">
+                  <Gamepad2 aria-hidden />
+                  {t.landing.ctaSecondary}
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
 
-        <ol className="pixel-panel-dark pixel-panel-3d relative overflow-hidden p-3 sm:p-5">
+        <ol
+          data-reveal
+          style={{ animationDelay: "80ms" }}
+          className="pixel-panel-dark pixel-panel-3d relative overflow-hidden p-3 sm:p-5"
+        >
           {steps.map((step, index) => (
             <li
               key={step.title}

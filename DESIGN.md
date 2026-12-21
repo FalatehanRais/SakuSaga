@@ -189,11 +189,33 @@ dimatikan di `@media (prefers-reduced-motion: reduce)`. Tambahkan
   `t.common.skipIntro`, klik/tap, atau tombol keyboard apa pun. Timer keluar
   dimiliki CSS (fallback tanpa JS); `prefers-reduced-motion` menyembunyikan
   overlay sepenuhnya.
+- **Handoff intro → entrance landing**: `SiteIntro` menandai
+  `documentElement.dataset.intro = "exiting"` dan mengirim event
+  `sakusaga:intro-exit` (konstanta di `components/landing/intro-event.ts`) tepat
+  saat overlay mulai keluar. `LandingMotion` (client, tanpa UI) menambahkan
+  `.landing-live` ke `[data-landing-root]` setelah event/fallback, sehingga
+  `.hero-rise` (6 elemen hero, stagger `animationDelay` 0–200ms) dan
+  `.site-header-drop` (header turun 200ms) baru beranimasi saat terlihat.
+  Tanpa JS atau reduced-motion, konten tetap terlihat statis (tidak ada state
+  tersembunyi di server HTML).
+- **Scroll reveal**: atribut `data-reveal` pada heading/kartu landing
+  menganimasikan `rise-in` 240ms (`backwards`) saat `IntersectionObserver`
+  menambahkan `.is-revealed` (sekali per elemen, stagger via `animationDelay`).
+  Elemen yang sudah di viewport saat intro selesai langsung `is-revealed`;
+  tanpa `IntersectionObserver` konten tetap tampil.
+- **Ambient pause**: elemen `data-ambient` (float di hero & koin CTA) dijeda
+  oleh `IntersectionObserver` saat offscreen (`data-paused="true"`), kelas
+  `.landing-page-hidden` saat tab tersembunyi, dan hover/focus di dalam
+  `.ambient-host` (figure hero, panel CTA). Aturan pause diletakkan di luar
+  `@layer` agar menang atas utilitas `animate-*` Tailwind v4.
 - **Bar progres**: `.xp-fill`/`.hp-fill` memakai `meter-grow` (scaleX dari kiri)
   dan transisi `width`; dimatikan di reduced-motion.
 - **Micro-animation**: hover pada logo, ikon/sprite kartu landing, panah tautan,
   fakta hero, dan tautan footer memakai transisi `duration-150` (translate /
-  rotate kecil) dengan `motion-reduce:transform-none`. Tidak ada `hover:scale-*`.
+  rotate kecil) dengan `motion-reduce:transform-none`. Kartu fitur/mechanics
+  terangkat `-translate-y-1` (tanpa `hover:scale-*`). Karena Tailwind v4 memakai
+  properti individual `translate`/`rotate`/`scale`, blok reduced-motion global
+  juga memaksa ketiganya `none` untuk elemen `.motion-reduce\:transform-none`.
 
 ---
 
@@ -313,10 +335,12 @@ Header publik dan header aplikasi selalu solid (`bg-wood-dark` + border
 - Fokus terlihat: ring emas 3px (`:focus-visible` global).
 - Ada tautan "Lewati ke konten utama" di layout.
 - Status tidak bergantung warna; sertakan ikon + teks.
-- `prefers-reduced-motion` mematikan float/bob/shimmer/rise, meter-grow, dan
-  menyembunyikan intro situs serta confetti; elemen ambient memakai
-  `motion-pause` agar berhenti saat hover/focus; micro-animation hover memakai
-  `motion-reduce:transform-none`.
+- `prefers-reduced-motion` mematikan float/bob/shimmer/rise, scroll reveal,
+  entrance landing/header, meter-grow, dan menyembunyikan intro situs serta
+  confetti; `LandingMotion` tidak menambahkan kelas animasi sama sekali; elemen
+  ambient memakai `motion-pause`/`data-ambient` agar berhenti saat hover/focus
+  dan offscreen; micro-animation hover memakai `motion-reduce:transform-none`
+  (ditambah reset `translate`/`rotate`/`scale` untuk Tailwind v4).
 - Intro situs punya tombol "Lewati intro" yang dapat difokus, dan teks
   dekoratifnya `aria-hidden`.
 - Kontras teks body ≥ 4.5:1; teks besar ≥ 3:1.
