@@ -63,7 +63,7 @@ export function HowItWorks({ t }: { t: Dictionary }) {
               className="group relative grid grid-cols-[auto_1fr] gap-4 border-b-2 border-dashed border-gold/20 px-1 py-5 last:border-b-0 sm:gap-5 sm:px-3 sm:py-6"
             >
               <div className="relative">
-                <span className="grid size-11 place-items-center border-2 border-pixel-shadow bg-gold text-[#2a1d16] shadow-pixel-sm sm:size-12">
+                <span className="grid size-11 place-items-center border-2 border-pixel-shadow bg-gold text-[#2a1d16] shadow-pixel-sm transition-[transform,box-shadow] duration-150 group-hover:-translate-y-0.5 group-hover:shadow-pixel motion-reduce:transform-none sm:size-12">
                   <step.icon className="size-5" aria-hidden />
                 </span>
                 {index < steps.length - 1 ? (
@@ -89,7 +89,7 @@ export function HowItWorks({ t }: { t: Dictionary }) {
                 <PixelSprite
                   name={step.sprite}
                   size={34}
-                  className="mt-1 shrink-0 opacity-90"
+                  className="mt-1 shrink-0 opacity-90 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-6 motion-reduce:transform-none"
                 />
               </div>
             </li>

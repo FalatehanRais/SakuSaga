@@ -15,7 +15,7 @@ export function AuthPanel({
   const isLogin = mode === "login";
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-md animate-rise">
       <div className="pixel-panel pixel-panel-3d relative px-6 pt-10 pb-6 sm:px-8 sm:pb-8">
         <span className="banner banner-red absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
           {isLogin ? t.auth.badgeLogin : t.auth.badgeRegister}

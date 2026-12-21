@@ -59,16 +59,20 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
         />
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <article className="pixel-panel-dark pixel-panel-3d relative flex flex-col overflow-hidden p-5 sm:p-7">
+          <article className="pixel-panel-dark pixel-panel-3d group relative flex flex-col overflow-hidden p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4">
               <span className="banner banner-red text-[0.6rem]">
                 {t.landing.featuredBossLabel}
               </span>
-              <PixelSprite name="skull" size={58} className="opacity-90" />
+              <PixelSprite
+                name="skull"
+                size={58}
+                className="opacity-90 transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transform-none"
+              />
             </div>
 
             <div className="mt-6 flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center border-2 border-pixel-shadow bg-[#1d130d] text-gold shadow-pixel-sm">
+              <span className="grid size-11 shrink-0 place-items-center border-2 border-pixel-shadow bg-[#1d130d] text-gold shadow-pixel-sm transition-transform duration-150 group-hover:-rotate-6 motion-reduce:transform-none">
                 <Swords className="size-5" aria-hidden />
               </span>
               <h3 className="font-heading text-xl text-foreground sm:text-2xl">
@@ -102,19 +106,25 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
             <div className="mt-auto pt-6">
               <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 border-2 border-pixel-shadow bg-gold px-3 py-2 font-heading text-[0.65rem] tracking-wider text-[#2a1d16] uppercase shadow-pixel-sm transition-[background-color,box-shadow] duration-150 hover:bg-gold-bright hover:shadow-pixel"
+                className="group/link inline-flex items-center gap-2 border-2 border-pixel-shadow bg-gold px-3 py-2 font-heading text-[0.65rem] tracking-wider text-[#2a1d16] uppercase shadow-pixel-sm transition-[background-color,box-shadow] duration-150 hover:bg-gold-bright hover:shadow-pixel"
               >
                 {t.landing.ctaSecondary}
-                <ArrowRight className="size-3.5" aria-hidden />
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-150 group-hover/link:translate-x-1 motion-reduce:transform-none"
+                  aria-hidden
+                />
               </Link>
             </div>
           </article>
 
           <div className="grid content-start gap-5 sm:grid-cols-2">
             {secondaryFeatures.map((feature) => (
-              <article key={feature.title} className="pixel-panel flex flex-col p-5">
+              <article
+                key={feature.title}
+                className="pixel-panel group flex flex-col p-5 transition-colors duration-150 hover:border-gold/70"
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="grid size-10 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm">
+                  <span className="grid size-10 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:-rotate-3 motion-reduce:transform-none">
                     <feature.icon className="size-5" aria-hidden />
                   </span>
                   <span className="font-number text-xs font-bold text-parchment-muted">
@@ -132,10 +142,13 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
           </div>
         </div>
 
-        <article className="pixel-panel-teal pixel-panel-3d relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 sm:flex-row sm:items-center sm:p-6">
+        <article className="pixel-panel-teal pixel-panel-3d group relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="min-w-0 flex-1">
             <h3 className="flex items-center gap-2 font-heading text-lg">
-              <Egg className="size-4" aria-hidden />
+              <Egg
+                className="size-4 transition-transform duration-150 group-hover:-rotate-6 motion-reduce:transform-none"
+                aria-hidden
+              />
               {t.landing.feature6Title}
             </h3>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed">
@@ -143,9 +156,17 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
             </p>
           </div>
           <div aria-hidden className="flex shrink-0 items-center gap-3">
-            <PixelSprite name="slime" size={54} />
+            <PixelSprite
+              name="slime"
+              size={54}
+              className="transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transform-none"
+            />
             <span className="h-10 border-l-2 border-dashed border-white/35" />
-            <PixelSprite name="coin" size={34} />
+            <PixelSprite
+              name="coin"
+              size={34}
+              className="transition-transform duration-150 group-hover:rotate-12 motion-reduce:transform-none"
+            />
           </div>
         </article>
       </div>

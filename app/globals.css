@@ -369,6 +369,13 @@
     box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
   }
 
+  .xp-fill,
+  .hp-fill {
+    transform-origin: left center;
+    transition: width var(--duration-boss-damage) cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: meter-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+  }
+
   /* ---------- Chips ---------- */
   .pixel-chip {
     display: inline-flex;
@@ -455,6 +462,53 @@
   }
   .empty-state-action {
     @apply mt-2;
+  }
+
+  /* ---------- Site intro ---------- */
+  .site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: var(--wood-dark);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.16) 0 2px,
+        transparent 2px 22px
+      ),
+      linear-gradient(180deg, #33231a 0%, #221710 100%);
+    /* Keep delay in sync with HOLD_MS in site-intro.tsx; no-JS fallback. */
+    animation: intro-exit 240ms cubic-bezier(0.4, 0, 1, 1) 1500ms forwards;
+  }
+
+  .site-intro--leaving {
+    animation: intro-exit 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .site-intro-vignette {
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 28%,
+      rgba(0, 0, 0, 0.62) 100%
+    );
+  }
+
+  .site-intro-coin {
+    animation: intro-coin 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .site-intro-star {
+    animation: intro-star 360ms cubic-bezier(0.68, -0.55, 0.265, 1.55) 420ms
+      both;
+  }
+
+  .site-intro-seg {
+    background-color: var(--wood-light);
+    animation: intro-seg 110ms steps(2, end) both;
   }
 
   /* ---------- Companion Feed Animation ---------- */
@@ -709,6 +763,67 @@
   }
 }
 
+@keyframes intro-exit {
+  from {
+    transform: translateY(0);
+    visibility: visible;
+  }
+  to {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-coin {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.65) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.06) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes intro-star {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-25deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes intro-seg {
+  from {
+    background-color: var(--wood-light);
+    opacity: 0.45;
+  }
+  to {
+    background-color: var(--gold);
+    opacity: 1;
+  }
+}
+
+@keyframes meter-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes confetti-fall {
   from {
     transform: translate(0, 0) rotate(0deg);
@@ -745,8 +860,14 @@
   .animate-shimmer,
   .animate-pulse-soft,
   .animate-rise,
+  .xp-fill,
+  .hp-fill,
   .companion-feed-burst {
     animation: none !important;
+  }
+
+  .site-intro {
+    display: none;
   }
 
   .confetti-burst {

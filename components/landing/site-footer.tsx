@@ -25,7 +25,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
             <li>
               <Link
                 href="/register"
-                className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                className="inline-block text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-0.5 hover:text-foreground motion-reduce:transform-none"
               >
                 {t.common.register}
               </Link>
@@ -33,7 +33,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
             <li>
               <Link
                 href="/login"
-                className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                className="inline-block text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-0.5 hover:text-foreground motion-reduce:transform-none"
               >
                 {t.common.login}
               </Link>
@@ -41,7 +41,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
             <li>
               <Link
                 href="/demo"
-                className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                className="inline-block text-muted-foreground transition-[color,transform] duration-150 hover:translate-x-0.5 hover:text-foreground motion-reduce:transform-none"
               >
                 {t.common.demoButton}
               </Link>
@@ -69,7 +69,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
           <p>
             <Link
               href="/privacy"
-              className="underline decoration-dotted underline-offset-2 transition-colors duration-150 hover:text-foreground"
+              className="inline-block underline decoration-dotted underline-offset-2 transition-[color,transform] duration-150 hover:translate-x-0.5 hover:text-foreground motion-reduce:transform-none"
             >
               {t.pages.privacyTitle}
             </Link>

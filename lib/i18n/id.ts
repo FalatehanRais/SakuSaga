@@ -11,6 +11,7 @@ export const id = {
     demoNotice: "Mode demo: semua data di layar adalah contoh.",
     demoExit: "Keluar demo",
     skipToContent: "Lewati ke konten utama",
+    skipIntro: "Lewati intro",
     saved: "Tersimpan.",
     saveFailed: "Gagal menyimpan. Coba lagi.",
     deleted: "Transaksi dihapus.",

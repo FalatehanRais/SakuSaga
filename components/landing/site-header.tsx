@@ -18,7 +18,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b-3 border-pixel-shadow bg-wood-dark shadow-[0_3px_0_0_rgba(0,0,0,0.28)]">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
         <Link
           href="/"
           className="shrink-0 rounded-sm focus-visible:outline-gold"
@@ -43,7 +43,6 @@ export function SiteHeader({
               toEnglish: t.common.switchToEnglish,
               toIndonesian: t.common.switchToIndonesian,
             }}
-            className="hidden sm:inline-flex"
           />
           <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
             <Link href="/login">{t.common.login}</Link>

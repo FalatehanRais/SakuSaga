@@ -5,6 +5,7 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { Mechanics } from "@/components/landing/mechanics";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
+import { SiteIntro } from "@/components/landing/site-intro";
 import { getI18n } from "@/lib/i18n/server";
 
 export default async function HomePage() {
@@ -12,6 +13,12 @@ export default async function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
+      <SiteIntro
+        appName={t.common.appName}
+        tagline={t.common.tagline}
+        loadingLabel={t.common.loading}
+        skipLabel={t.common.skipIntro}
+      />
       <SiteHeader t={t} locale={locale} />
       <main id="main" className="flex-1">
         <Hero t={t} />

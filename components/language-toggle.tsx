@@ -28,7 +28,7 @@ export function LanguageToggle({
       disabled={isPending}
       onClick={() => startTransition(() => setLocaleAction(nextLocale))}
       className={cn(
-        "pixel-chip cursor-pointer transition-colors duration-150 hover:border-gold hover:text-gold disabled:cursor-wait disabled:opacity-60",
+        "pixel-chip group min-h-8 cursor-pointer px-2 transition-colors duration-150 hover:border-gold hover:text-gold active:translate-y-px disabled:cursor-wait disabled:opacity-60 sm:px-2.5",
         className,
       )}
       aria-label={
@@ -36,12 +36,15 @@ export function LanguageToggle({
       }
       title={nextLocale === "en" ? labels.toEnglish : labels.toIndonesian}
     >
-      <Languages className="size-3.5" aria-hidden />
+      <Languages
+        className="size-3.5 transition-transform duration-150 group-hover:-rotate-6 motion-reduce:transform-none"
+        aria-hidden
+      />
       <span>{locale.toUpperCase()}</span>
-      <span aria-hidden className="text-muted-foreground">
+      <span aria-hidden className="hidden text-muted-foreground sm:inline">
         /
       </span>
-      <span aria-hidden className="text-muted-foreground">
+      <span aria-hidden className="hidden text-muted-foreground sm:inline">
         {nextLocale.toUpperCase()}
       </span>
     </button>

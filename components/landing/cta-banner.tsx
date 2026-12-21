@@ -9,7 +9,7 @@ export function CtaBanner({ t }: { t: Dictionary }) {
   return (
     <section className="pb-20 sm:pb-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="pixel-panel-dark pixel-panel-3d relative overflow-hidden">
+        <div className="pixel-panel-dark pixel-panel-3d group relative overflow-hidden">
           <div
             aria-hidden
             className="pixel-grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_right,black,transparent_72%)]"
@@ -27,9 +27,12 @@ export function CtaBanner({ t }: { t: Dictionary }) {
                 {t.landing.ctaSubtitle}
               </p>
               <div className="mt-7">
-                <Button asChild size="lg">
+                <Button asChild size="lg" className="group/cta">
                   <Link href="/register">
-                    <Sparkles aria-hidden />
+                    <Sparkles
+                      className="transition-transform duration-150 group-hover/cta:rotate-12 motion-reduce:transform-none"
+                      aria-hidden
+                    />
                     {t.landing.ctaButton}
                   </Link>
                 </Button>
@@ -40,7 +43,7 @@ export function CtaBanner({ t }: { t: Dictionary }) {
               aria-hidden
               className="relative mx-auto flex w-full max-w-xs items-end justify-center pb-2 md:justify-end"
             >
-              <div className="pixel-panel relative z-10 translate-x-2 px-4 py-3 shadow-pixel-lg">
+              <div className="pixel-panel relative z-10 translate-x-2 px-4 py-3 shadow-pixel-lg transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transform-none">
                 <PixelSprite name="chest" size={112} className="pixelated" />
               </div>
               <PixelSprite
@@ -51,12 +54,12 @@ export function CtaBanner({ t }: { t: Dictionary }) {
               <PixelSprite
                 name="coin"
                 size={24}
-                className="absolute top-12 right-3 z-20 rotate-12 drop-shadow-[2px_2px_0_rgba(0,0,0,0.45)]"
+                className="absolute top-12 right-3 z-20 rotate-12 drop-shadow-[2px_2px_0_rgba(0,0,0,0.45)] transition-transform duration-150 group-hover:rotate-[24deg] motion-reduce:transform-none"
               />
               <PixelSprite
                 name="star"
                 size={28}
-                className="absolute bottom-0 left-8 z-20 opacity-90"
+                className="absolute bottom-0 left-8 z-20 opacity-90 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-12 motion-reduce:transform-none"
               />
             </div>
           </div>

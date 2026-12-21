@@ -184,6 +184,17 @@ CSS, tanpa style inline) — didefinisikan di `@theme`/`globals.css` dan
 dimatikan di `@media (prefers-reduced-motion: reduce)`. Tambahkan
 `motion-pause` pada elemen ambient agar berhenti saat hover/focus.
 
+- **Intro situs** (`SiteIntro` di `app/page.tsx`): overlay kayu penuh selama
+  ~1,5 dtk lalu keluar 240ms (`intro-exit`), bisa dilewati lewat tombol
+  `t.common.skipIntro`, klik/tap, atau tombol keyboard apa pun. Timer keluar
+  dimiliki CSS (fallback tanpa JS); `prefers-reduced-motion` menyembunyikan
+  overlay sepenuhnya.
+- **Bar progres**: `.xp-fill`/`.hp-fill` memakai `meter-grow` (scaleX dari kiri)
+  dan transisi `width`; dimatikan di reduced-motion.
+- **Micro-animation**: hover pada logo, ikon/sprite kartu landing, panah tautan,
+  fakta hero, dan tautan footer memakai transisi `duration-150` (translate /
+  rotate kecil) dengan `motion-reduce:transform-none`. Tidak ada `hover:scale-*`.
+
 ---
 
 ## 6. Komponen React
@@ -265,7 +276,10 @@ Halaman dengan boss: tempatkan `BossBattle` setelah ringkasan agar HP bos
 terlihat tanpa scroll di desktop.
 
 **Landing (`app/page.tsx`)**: ritme section berselang kayu/gelap, tanpa grid 3
-kolom identik berulang.
+kolom identik berulang. Sebelum konten tampil, `SiteIntro` menutup layar
+sebentar (lihat §5). Header menampilkan `LanguageToggle` di semua ukuran; di
+bawah `sm` tombol dipadatkan menjadi ikon + kode locale aktif agar muat di
+360px.
 
 1. `Hero` — 2 kolom: copy + fakta singkat di kiri, preview RPG bertingkat
    (`.pixel-panel-3d`, tilt perspektif ringan) di kanan.
@@ -299,8 +313,12 @@ Header publik dan header aplikasi selalu solid (`bg-wood-dark` + border
 - Fokus terlihat: ring emas 3px (`:focus-visible` global).
 - Ada tautan "Lewati ke konten utama" di layout.
 - Status tidak bergantung warna; sertakan ikon + teks.
-- `prefers-reduced-motion` mematikan float/bob/shimmer/rise dan menyembunyikan
-  confetti; elemen ambient memakai `motion-pause` agar berhenti saat hover/focus.
+- `prefers-reduced-motion` mematikan float/bob/shimmer/rise, meter-grow, dan
+  menyembunyikan intro situs serta confetti; elemen ambient memakai
+  `motion-pause` agar berhenti saat hover/focus; micro-animation hover memakai
+  `motion-reduce:transform-none`.
+- Intro situs punya tombol "Lewati intro" yang dapat difokus, dan teks
+  dekoratifnya `aria-hidden`.
 - Kontras teks body ≥ 4.5:1; teks besar ≥ 3:1.
 - Semua `img`/SVG dekoratif diberi `aria-hidden` atau `title` sesuai konteks.
 - Form memakai `Label` yang terhubung ke input.

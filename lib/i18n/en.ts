@@ -13,6 +13,7 @@ export const en: Dictionary = {
     demoNotice: "Demo mode: everything on screen is sample data.",
     demoExit: "Exit demo",
     skipToContent: "Skip to main content",
+    skipIntro: "Skip intro",
     saved: "Saved.",
     saveFailed: "Couldn't save. Try again.",
     deleted: "Transaction deleted.",

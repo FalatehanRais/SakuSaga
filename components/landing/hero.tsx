@@ -47,15 +47,21 @@ export function Hero({ t }: { t: Dictionary }) {
             className="mt-8 flex animate-rise flex-wrap items-center gap-3"
             style={{ animationDelay: "120ms" }}
           >
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="group">
               <Link href="/register">
-                <Sparkles aria-hidden />
+                <Sparkles
+                  className="transition-transform duration-150 group-hover:rotate-12 motion-reduce:transform-none"
+                  aria-hidden
+                />
                 {t.landing.ctaPrimary}
               </Link>
             </Button>
-            <Button asChild size="lg" variant="secondary">
+            <Button asChild size="lg" variant="secondary" className="group">
               <Link href="/demo">
-                <Gamepad2 aria-hidden />
+                <Gamepad2
+                  className="transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  aria-hidden
+                />
                 {t.landing.ctaSecondary}
               </Link>
             </Button>
@@ -68,7 +74,7 @@ export function Hero({ t }: { t: Dictionary }) {
             {facts.map(([value, label]) => (
               <div
                 key={label}
-                className="flex items-baseline justify-between gap-3 border-2 border-pixel-shadow bg-wood-dark px-3 py-2 shadow-pixel-sm sm:block sm:border-0 sm:border-l-2 sm:border-pixel-shadow sm:bg-transparent sm:px-0 sm:py-0 sm:pl-4 sm:shadow-none"
+                className="flex items-baseline justify-between gap-3 border-2 border-pixel-shadow bg-wood-dark px-3 py-2 shadow-pixel-sm transition-colors duration-150 hover:border-gold/70 sm:block sm:border-0 sm:border-l-2 sm:border-pixel-shadow sm:bg-transparent sm:px-0 sm:py-0 sm:pl-4 sm:shadow-none sm:hover:border-gold/70"
               >
                 <dt className="font-number text-[1rem] leading-none font-bold text-gold sm:text-[1.4rem]">
                   {value}
@@ -91,7 +97,7 @@ export function Hero({ t }: { t: Dictionary }) {
             className="absolute -inset-5 -z-10 rotate-2 border-2 border-gold/20 bg-wood/35"
           />
 
-          <div className="pixel-panel-dark pixel-panel-3d scanlines relative p-3 sm:p-4">
+          <div className="pixel-panel-dark pixel-panel-3d scanlines group relative p-3 sm:p-4">
             <div className="flex items-center justify-between gap-2 border-b-2 border-black/40 pb-2">
               <span className="font-heading text-[0.6rem] tracking-[0.18em] text-gold uppercase">
                 {t.landing.previewTitle}
@@ -102,7 +108,7 @@ export function Hero({ t }: { t: Dictionary }) {
             </div>
 
             <div className="mt-3 flex items-center gap-3">
-              <div className="border-2 border-pixel-shadow bg-[#263a22] p-1.5 shadow-pixel-sm">
+              <div className="border-2 border-pixel-shadow bg-[#263a22] p-1.5 shadow-pixel-sm transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transform-none">
                 <PixelSprite name="slime" size={44} />
               </div>
               <div className="min-w-0 flex-1">
@@ -111,7 +117,11 @@ export function Hero({ t }: { t: Dictionary }) {
                     {t.landing.previewHeroName}
                   </span>
                   <span className="inline-flex items-center gap-1 font-number text-[0.7rem] text-gold">
-                    <PixelSprite name="coin" size={13} />
+                    <PixelSprite
+                      name="coin"
+                      size={13}
+                      className="transition-transform duration-150 group-hover:rotate-12 motion-reduce:transform-none"
+                    />
                     {t.landing.previewCoinValue}
                   </span>
                 </div>
