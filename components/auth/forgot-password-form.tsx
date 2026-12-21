@@ -49,7 +49,7 @@ export function ForgotPasswordForm({
             autoComplete="email"
             required
             placeholder={t.auth.emailPlaceholder}
-            className="border-parchment-ink/40 bg-parchment/60 pl-9 text-parchment-ink placeholder:text-parchment-muted/70"
+            className="border-parchment-ink/40 bg-parchment/70 pl-9 text-parchment-ink placeholder:text-parchment-muted"
           />
         </div>
       </div>

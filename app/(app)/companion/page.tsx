@@ -29,14 +29,14 @@ function CompanionStats({
   const stats = [
     { label: t.pages.companionMood, value: companion.mood, bar: "bg-gold" },
     { label: t.pages.companionEnergy, value: companion.energy, bar: "bg-xp" },
-    { label: t.pages.companionBond, value: companion.bond, bar: "bg-[#c9a7e8]" },
+    { label: t.pages.companionBond, value: companion.bond, bar: "bg-arcane" },
   ];
 
   return (
     <div className="grid w-full gap-2">
       {stats.map((stat) => (
         <div key={stat.label}>
-          <div className="flex items-center justify-between text-[0.65rem] text-white/75">
+          <div className="flex items-center justify-between text-[0.65rem]">
             <span>{stat.label}</span>
             <span>
               {formatNumber(stat.value, locale)} / 100
@@ -105,15 +105,15 @@ export default async function CompanionPage() {
       />
 
       <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
-        <section className="pixel-panel-teal relative overflow-hidden p-5 sm:p-7">
+        <section className="pixel-panel-teal pixel-panel-3d relative overflow-hidden p-5 sm:p-7">
           <PixelSprite
             name="star"
             size={22}
-            className="absolute top-4 right-5 animate-float-slow opacity-50"
+            className="motion-pause absolute top-4 right-5 animate-float-slow opacity-50"
           />
           <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
             <div className="relative shrink-0 border-3 border-pixel-shadow bg-[#1e3330] p-6 shadow-pixel-lg">
-              <PixelSprite name="slime" size={130} className="animate-bob" />
+              <PixelSprite name="slime" size={130} className="motion-pause animate-bob" />
               <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 border-2 border-pixel-shadow bg-gold px-2.5 py-1 font-number text-[0.9rem] leading-none font-bold whitespace-nowrap text-[#2a1d16]">
                 LV {companion.level}
               </span>
@@ -121,10 +121,10 @@ export default async function CompanionPage() {
 
             <div className="w-full min-w-0">
               <h2 className="text-2xl">{companion.name}</h2>
-              <p className="mt-1 text-sm text-white/80">
+              <p className="mt-1 text-sm">
                 {t.dashboard.companionMood}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-white/65">
+              <p className="mt-2 text-xs leading-relaxed">
                 {t.dashboard.companionLine}
               </p>
 
@@ -134,7 +134,7 @@ export default async function CompanionPage() {
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <FeedButton t={t} />
-                <span className="text-[0.6rem] text-white/60">
+                <span className="text-[0.6rem]">
                   {t.pages.companionFeedDesc}
                 </span>
               </div>

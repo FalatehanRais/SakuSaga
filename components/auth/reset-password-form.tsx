@@ -54,7 +54,7 @@ export function ResetPasswordForm({
             required
             minLength={8}
             placeholder={t.auth.passwordPlaceholder}
-            className="border-parchment-ink/40 bg-parchment/60 pl-9 text-parchment-ink placeholder:text-parchment-muted/70"
+            className="border-parchment-ink/40 bg-parchment/70 pl-9 text-parchment-ink placeholder:text-parchment-muted"
           />
         </div>
       </div>
@@ -76,7 +76,7 @@ export function ResetPasswordForm({
             required
             minLength={8}
             placeholder={t.auth.passwordPlaceholder}
-            className="border-parchment-ink/40 bg-parchment/60 pl-9 text-parchment-ink placeholder:text-parchment-muted/70"
+            className="border-parchment-ink/40 bg-parchment/70 pl-9 text-parchment-ink placeholder:text-parchment-muted"
           />
         </div>
       </div>

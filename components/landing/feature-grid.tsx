@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   Coins,
   Egg,
   HandCoins,
@@ -6,65 +7,147 @@ import {
   Swords,
   Target,
 } from "lucide-react";
+import Link from "next/link";
 
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { SectionHeading } from "@/components/section-heading";
 import type { Dictionary } from "@/lib/i18n";
 
 export function FeatureGrid({ t }: { t: Dictionary }) {
-  const features = [
-    { icon: Coins, title: t.landing.feature1Title, desc: t.landing.feature1Desc },
-    { icon: Swords, title: t.landing.feature2Title, desc: t.landing.feature2Desc },
+  const secondaryFeatures = [
+    {
+      icon: Coins,
+      index: "01",
+      title: t.landing.feature1Title,
+      desc: t.landing.feature1Desc,
+    },
     {
       icon: ScrollText,
+      index: "03",
       title: t.landing.feature3Title,
       desc: t.landing.feature3Desc,
     },
-    { icon: Target, title: t.landing.feature4Title, desc: t.landing.feature4Desc },
+    {
+      icon: Target,
+      index: "04",
+      title: t.landing.feature4Title,
+      desc: t.landing.feature4Desc,
+    },
     {
       icon: HandCoins,
+      index: "05",
       title: t.landing.feature5Title,
       desc: t.landing.feature5Desc,
     },
-    { icon: Egg, title: t.landing.feature6Title, desc: t.landing.feature6Desc },
   ];
 
   return (
-    <section id="features" className="relative py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <section
+      id="features"
+      className="relative border-b-2 border-pixel-shadow py-20 sm:py-24"
+    >
+      <div
+        aria-hidden
+        className="pixel-grid-bg absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
+      />
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Fitur"
+          align="left"
+          eyebrow={t.landing.featuresEyebrow}
           title={t.landing.featuresTitle}
           description={t.landing.featuresSubtitle}
-          className="mx-auto"
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => (
-            <article
-              key={feature.title}
-              className="pixel-panel group relative overflow-hidden p-5 transition-all duration-150 hover:-translate-y-1 hover:shadow-pixel-lg"
-            >
-              <span
-                aria-hidden
-                className="absolute top-0 left-0 h-full w-1.5 bg-gold"
-              />
-              <div className="flex items-start justify-between gap-3">
-                <span className="grid size-11 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm transition-transform group-hover:-rotate-3">
-                  <feature.icon className="size-5" aria-hidden />
-                </span>
-                <span className="font-number text-[0.9rem] leading-none font-bold text-parchment-muted">
-                  0{index + 1}
-                </span>
-              </div>
-              <h3 className="mt-4 font-heading text-base text-parchment-ink">
-                {feature.title}
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <article className="pixel-panel-dark pixel-panel-3d relative flex flex-col overflow-hidden p-5 sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <span className="banner banner-red text-[0.6rem]">
+                {t.landing.featuredBossLabel}
+              </span>
+              <PixelSprite name="skull" size={58} className="opacity-90" />
+            </div>
+
+            <div className="mt-6 flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center border-2 border-pixel-shadow bg-[#1d130d] text-gold shadow-pixel-sm">
+                <Swords className="size-5" aria-hidden />
+              </span>
+              <h3 className="font-heading text-xl text-foreground sm:text-2xl">
+                {t.landing.feature2Title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-parchment-muted">
-                {feature.desc}
-              </p>
-            </article>
-          ))}
+            </div>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
+              {t.landing.feature2Desc}
+            </p>
+
+            <div
+              aria-hidden
+              className="mt-6 border-2 border-pixel-shadow bg-wood-dark p-3"
+            >
+              <div className="flex items-center justify-between gap-2 font-heading text-[0.55rem] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5 text-hp-bright">
+                  <PixelSprite name="skull" size={14} />
+                  {t.landing.previewBoss}
+                </span>
+                <span>{t.landing.previewBossText}</span>
+              </div>
+              <div className="hp-track mt-2 h-3.5">
+                <div className="hp-fill" style={{ width: "46%" }} />
+              </div>
+              <div className="mt-2 flex items-center justify-between font-heading text-[0.55rem] text-muted-foreground">
+                <span>{t.landing.sampleLabel}</span>
+                <span>{t.landing.previewXpGain}</span>
+              </div>
+            </div>
+
+            <div className="mt-auto pt-6">
+              <Link
+                href="/demo"
+                className="inline-flex items-center gap-2 border-2 border-pixel-shadow bg-gold px-3 py-2 font-heading text-[0.65rem] tracking-wider text-[#2a1d16] uppercase shadow-pixel-sm transition-[background-color,box-shadow] duration-150 hover:bg-gold-bright hover:shadow-pixel"
+              >
+                {t.landing.ctaSecondary}
+                <ArrowRight className="size-3.5" aria-hidden />
+              </Link>
+            </div>
+          </article>
+
+          <div className="grid content-start gap-5 sm:grid-cols-2">
+            {secondaryFeatures.map((feature) => (
+              <article key={feature.title} className="pixel-panel flex flex-col p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="grid size-10 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm">
+                    <feature.icon className="size-5" aria-hidden />
+                  </span>
+                  <span className="font-number text-xs font-bold text-parchment-muted">
+                    {feature.index}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-heading text-base text-parchment-ink">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-parchment-muted">
+                  {feature.desc}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
+
+        <article className="pixel-panel-teal pixel-panel-3d relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="min-w-0 flex-1">
+            <h3 className="flex items-center gap-2 font-heading text-lg">
+              <Egg className="size-4" aria-hidden />
+              {t.landing.feature6Title}
+            </h3>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed">
+              {t.landing.feature6Desc}
+            </p>
+          </div>
+          <div aria-hidden className="flex shrink-0 items-center gap-3">
+            <PixelSprite name="slime" size={54} />
+            <span className="h-10 border-l-2 border-dashed border-white/35" />
+            <PixelSprite name="coin" size={34} />
+          </div>
+        </article>
       </div>
     </section>
   );

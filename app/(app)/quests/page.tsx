@@ -25,7 +25,7 @@ export default async function QuestsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        meta="SEASON 01"
+        meta={t.pages.questsSeason}
         title={t.pages.questsTitle}
         description={t.pages.questsSubtitle}
       />
@@ -36,21 +36,25 @@ export default async function QuestsPage() {
             <Sparkles className="size-5" aria-hidden />
           </span>
           <div>
-            <p className="font-heading text-xs text-gold">SEASON 01</p>
+            <p className="font-heading text-xs text-gold">
+              {t.pages.questsSeason}
+            </p>
             <p className="text-[0.65rem] text-muted-foreground">
               {t.pages.questsSubtitle}
             </p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <span className="pixel-chip">{quests.length} QUEST</span>
+          <span className="pixel-chip">
+            {formatNumber(quests.length, locale)} {t.pages.questsUnit}
+          </span>
           <span className="pixel-chip text-xp">
             +{formatNumber(totalXp, locale)} XP
           </span>
           <span className="pixel-chip text-gold">
             +{formatNumber(totalGold, locale)} G
           </span>
-          <span className="pixel-chip text-hp">
+          <span className="pixel-chip text-hp-bright">
             <Flame className="size-3" aria-hidden /> {player.streak}
           </span>
         </div>

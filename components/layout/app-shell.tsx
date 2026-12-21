@@ -99,6 +99,10 @@ function SidebarContent({
   const progress = getXpProgress(player.totalXp);
   const title = getPlayerTitle(progress.level, t.dashboard.playerTitles);
   const groups = getNavGroups(t);
+  const languageLabels = {
+    toEnglish: t.common.switchToEnglish,
+    toIndonesian: t.common.switchToIndonesian,
+  };
 
   return (
     <div className="flex h-full flex-col bg-sidebar">
@@ -148,7 +152,7 @@ function SidebarContent({
       >
         {groups.map((group) => (
           <div key={group.label}>
-            <p className="mb-2 px-1 font-heading text-[0.55rem] tracking-[0.2em] text-muted-foreground/70 uppercase">
+            <p className="mb-2 px-1 font-heading text-[0.55rem] tracking-[0.2em] text-muted-foreground uppercase">
               {group.label}
             </p>
             <div className="space-y-1">
@@ -161,10 +165,10 @@ function SidebarContent({
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-2.5 border-2 px-2.5 py-2 font-heading text-[0.65rem] tracking-[0.06em] uppercase transition-all",
+                      "flex items-center gap-2.5 border-2 px-2.5 py-2 font-heading text-[0.65rem] tracking-[0.06em] uppercase transition-colors duration-150",
                       active
                         ? "border-pixel-shadow bg-gold text-[#2a1d16] shadow-pixel-sm"
-                        : "border-transparent text-sidebar-foreground/75 hover:border-pixel-shadow/40 hover:bg-wood-light hover:text-foreground",
+                        : "border-transparent text-sidebar-foreground/80 hover:border-pixel-shadow/50 hover:bg-wood-light hover:text-foreground",
                     )}
                   >
                     <item.icon className="size-4 shrink-0" aria-hidden />
@@ -188,10 +192,10 @@ function SidebarContent({
           href="/settings"
           onClick={onNavigate}
           className={cn(
-            "flex items-center gap-2.5 border-2 px-2.5 py-2 font-heading text-[0.65rem] tracking-[0.06em] uppercase transition-colors",
+            "flex items-center gap-2.5 border-2 px-2.5 py-2 font-heading text-[0.65rem] tracking-[0.06em] uppercase transition-colors duration-150",
             isActive(pathname, "/settings")
               ? "border-pixel-shadow bg-gold text-[#2a1d16]"
-              : "border-transparent text-sidebar-foreground/75 hover:bg-wood-light hover:text-foreground",
+              : "border-transparent text-sidebar-foreground/80 hover:bg-wood-light hover:text-foreground",
           )}
         >
           <Settings className="size-4" aria-hidden />
@@ -208,7 +212,11 @@ function SidebarContent({
           </Button>
         </form>
         <div className="mt-2 px-1">
-          <LanguageToggle locale={locale} className="w-full justify-center" />
+          <LanguageToggle
+            locale={locale}
+            labels={languageLabels}
+            className="w-full justify-center"
+          />
         </div>
       </div>
     </div>
@@ -237,9 +245,13 @@ export function AppShell({
   const pageTitle = activeItem?.label
     ?? (pathname.startsWith("/settings") ? t.nav.settings : t.nav.dashboard);
   const progress = getXpProgress(player.totalXp);
+  const languageLabels = {
+    toEnglish: t.common.switchToEnglish,
+    toIndonesian: t.common.switchToIndonesian,
+  };
 
   return (
-    <div className="flex min-h-dvh">
+    <div className="flex min-h-dvh overflow-x-clip">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r-3 border-pixel-shadow lg:flex lg:flex-col">
         <SidebarContent
           pathname={pathname}
@@ -251,7 +263,7 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b-3 border-pixel-shadow bg-background/85 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b-3 border-pixel-shadow bg-wood-dark px-4 sm:px-6">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button
@@ -303,7 +315,11 @@ export function AppShell({
               <PixelSprite name="coin" size={12} />
               {formatNumber(player.gold, locale)}
             </span>
-            <LanguageToggle locale={locale} className="hidden sm:inline-flex" />
+            <LanguageToggle
+              locale={locale}
+              labels={languageLabels}
+              className="hidden sm:inline-flex"
+            />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -384,7 +400,7 @@ export function AppShell({
           {children}
         </main>
 
-        <footer className="border-t border-border/60 px-4 py-3 text-center text-[0.65rem] text-muted-foreground/60">
+        <footer className="border-t-3 border-pixel-shadow bg-wood-dark px-4 py-3 text-center text-[0.65rem] text-muted-foreground">
           {t.footer.rights} · {t.footer.disclaimer}
         </footer>
       </div>

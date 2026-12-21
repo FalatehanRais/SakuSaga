@@ -11,7 +11,7 @@ export default async function HomePage() {
   const { locale, t } = await getI18n();
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <SiteHeader t={t} locale={locale} />
       <main id="main" className="flex-1">
         <Hero t={t} />

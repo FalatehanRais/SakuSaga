@@ -19,7 +19,7 @@ export function HeroStatus({
   const progress = getXpProgress(player.totalXp);
 
   return (
-    <section className="pixel-panel relative overflow-hidden p-5 sm:p-6">
+    <section className="pixel-panel pixel-panel-3d relative overflow-hidden p-5 sm:p-6">
       <PixelSprite
         name="star"
         size={20}

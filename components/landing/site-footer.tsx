@@ -5,19 +5,19 @@ import type { Dictionary } from "@/lib/i18n";
 
 export function SiteFooter({ t }: { t: Dictionary }) {
   return (
-    <footer className="border-t-2 border-pixel-shadow bg-wood-dark/70">
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t-3 border-pixel-shadow bg-wood-dark">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
             {t.common.tagline}
           </p>
-          <p className="mt-2 text-xs text-muted-foreground/70">
+          <p className="mt-2 text-xs text-muted-foreground">
             {t.landing.footerNote}
           </p>
         </div>
 
-        <div>
+        <nav aria-label={t.nav.main}>
           <h2 className="font-heading text-xs tracking-[0.18em] text-gold uppercase">
             {t.nav.main}
           </h2>
@@ -25,7 +25,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
             <li>
               <Link
                 href="/register"
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 {t.common.register}
               </Link>
@@ -33,7 +33,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
             <li>
               <Link
                 href="/login"
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 {t.common.login}
               </Link>
@@ -41,13 +41,13 @@ export function SiteFooter({ t }: { t: Dictionary }) {
             <li>
               <Link
                 href="/demo"
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 {t.common.demoButton}
               </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
         <div>
           <h2 className="font-heading text-xs tracking-[0.18em] text-gold uppercase">
@@ -61,15 +61,15 @@ export function SiteFooter({ t }: { t: Dictionary }) {
         </div>
       </div>
 
-      <div className="border-t border-border/80">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-4 text-[0.7rem] text-muted-foreground/70 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="border-t-2 border-pixel-shadow">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © {t.footer.rights} · {t.footer.disclaimer}
           </p>
-          <p className="flex items-center gap-2">
+          <p>
             <Link
               href="/privacy"
-              className="underline decoration-dotted underline-offset-2 transition-colors hover:text-foreground"
+              className="underline decoration-dotted underline-offset-2 transition-colors duration-150 hover:text-foreground"
             >
               {t.pages.privacyTitle}
             </Link>

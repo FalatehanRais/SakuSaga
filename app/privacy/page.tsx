@@ -29,7 +29,7 @@ export default async function PrivacyPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {t.pages.privacySubtitle}
         </p>
-        <p className="mt-1 text-[0.65rem] text-muted-foreground/70">
+        <p className="mt-1 text-[0.65rem] text-muted-foreground">
           {t.pages.privacyUpdated}
         </p>
       </header>

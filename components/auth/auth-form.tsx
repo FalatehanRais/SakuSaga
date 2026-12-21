@@ -59,7 +59,7 @@ export function AuthForm({
               required
               minLength={2}
               placeholder={t.auth.namePlaceholder}
-              className="border-parchment-ink/40 bg-parchment/60 pl-9 text-parchment-ink placeholder:text-parchment-muted/70"
+              className="border-parchment-ink/40 bg-parchment/70 pl-9 text-parchment-ink placeholder:text-parchment-muted"
             />
           </div>
         </div>
@@ -81,7 +81,7 @@ export function AuthForm({
             autoComplete="email"
             required
             placeholder={t.auth.emailPlaceholder}
-            className="border-parchment-ink/40 bg-parchment/60 pl-9 text-parchment-ink placeholder:text-parchment-muted/70"
+            className="border-parchment-ink/40 bg-parchment/70 pl-9 text-parchment-ink placeholder:text-parchment-muted"
           />
         </div>
       </div>
@@ -103,7 +103,7 @@ export function AuthForm({
             required
             minLength={8}
             placeholder={t.auth.passwordPlaceholder}
-            className="border-parchment-ink/40 bg-parchment/60 pl-9 text-parchment-ink placeholder:text-parchment-muted/70"
+            className="border-parchment-ink/40 bg-parchment/70 pl-9 text-parchment-ink placeholder:text-parchment-muted"
           />
         </div>
         {isLogin ? (

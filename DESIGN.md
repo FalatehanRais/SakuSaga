@@ -90,7 +90,8 @@ lewat `@theme inline` sebagai `--color-*`.
 | `gold` | `#e3ad45` | Aksi utama, reward, XP level-up, coin |
 | `gold-bright` | `#f6d070` | Highlight tombol primary |
 | `xp` | `#5fc4bf` | Progres XP |
-| `hp` | `#cf563e` | HP bos, pengeluaran, bahaya |
+| `hp` | `#cf563e` | HP bos, pengeluaran, bahaya (angka besar di latar gelap atau di atas perkamen) |
+| `hp-bright` | `#f08a72` | Teks bahaya kecil di atas kayu gelap (rasio ≥ 4.5:1) |
 | `success` | `#8fa94e` | Aman, lunas, pemasukan |
 | `info` | `#4f93b8` | Netral informatif |
 | `arcane` (`purple`) | `#9a7cc0` | Rarity epic, elemen sihir |
@@ -137,6 +138,7 @@ Jangan mencampur `shadow-lg`/blur Tailwind biasa dengan tema ini. Gunakan
 | `.pixel-panel` | Perkamen, border gelap, teks coklat | Konten utama, tabel, form, kartu statistik di terang |
 | `.pixel-panel-dark` | Kayu gelap bertekstur | Panel meta, ringkasan musim, kartu info gelap |
 | `.pixel-panel-teal` | Teal bertekstur | Hero companion, kartu spesial |
+| `.pixel-panel-3d` | Tambahan bayangan bertingkat `5px + 10px` | Panel utama/hero agar terasa tebal; tetap tanpa blur |
 | `.pixel-inset` | Cekung gelap | Progress track, area log |
 | `.pixel-inset-parchment` | Cekung terang | Sub-blok di dalam perkamen |
 
@@ -177,8 +179,10 @@ Gunakan `text-gold`, `text-xp`, `text-hp` untuk variasi semantik.
 ### Animasi
 
 `animate-float`, `animate-float-slow`, `animate-bob`, `animate-blink`,
-`animate-shimmer` — didefinisikan di `@theme` dan dimatikan di
-`@media (prefers-reduced-motion: reduce)`.
+`animate-shimmer`, `animate-rise` (entrance 240ms), `confetti-burst` (12 kotak
+CSS, tanpa style inline) — didefinisikan di `@theme`/`globals.css` dan
+dimatikan di `@media (prefers-reduced-motion: reduce)`. Tambahkan
+`motion-pause` pada elemen ambient agar berhenti saat hover/focus.
 
 ---
 
@@ -260,6 +264,22 @@ Urutan baku sebuah halaman aplikasi:
 Halaman dengan boss: tempatkan `BossBattle` setelah ringkasan agar HP bos
 terlihat tanpa scroll di desktop.
 
+**Landing (`app/page.tsx`)**: ritme section berselang kayu/gelap, tanpa grid 3
+kolom identik berulang.
+
+1. `Hero` — 2 kolom: copy + fakta singkat di kiri, preview RPG bertingkat
+   (`.pixel-panel-3d`, tilt perspektif ringan) di kanan.
+2. `FeatureGrid` — satu kartu unggulan (Bos Anggaran) + 2×2 fitur + banner
+   Companion.
+3. `HowItWorks` — heading sticky kiri, daftar 3 langkah dengan garis putus.
+4. `Mechanics` — bento 7/5: panel XP di kiri, Gold & Streak di kanan.
+5. `CtaBanner` — panel kayu sinematik dengan peti + koin.
+6. `SiteFooter` — tiga kolom (brand, tautan, ringkasan fitur).
+
+Header publik dan header aplikasi selalu solid (`bg-wood-dark` + border
+`pixel-shadow`), tanpa glass/backdrop blur. Scrim modal/sheet juga solid
+(`rgba(12,8,5,.74)`).
+
 ---
 
 ## 9. Suara & copy
@@ -279,7 +299,8 @@ terlihat tanpa scroll di desktop.
 - Fokus terlihat: ring emas 3px (`:focus-visible` global).
 - Ada tautan "Lewati ke konten utama" di layout.
 - Status tidak bergantung warna; sertakan ikon + teks.
-- `prefers-reduced-motion` mematikan float/bob/shimmer.
+- `prefers-reduced-motion` mematikan float/bob/shimmer/rise dan menyembunyikan
+  confetti; elemen ambient memakai `motion-pause` agar berhenti saat hover/focus.
 - Kontras teks body ≥ 4.5:1; teks besar ≥ 3:1.
 - Semua `img`/SVG dekoratif diberi `aria-hidden` atau `title` sesuai konteks.
 - Form memakai `Label` yang terhubung ke input.

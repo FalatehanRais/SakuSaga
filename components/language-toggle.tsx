@@ -9,9 +9,14 @@ import { cn } from "@/lib/utils";
 
 export function LanguageToggle({
   locale,
+  labels,
   className,
 }: {
   locale: Locale;
+  labels: {
+    toEnglish: string;
+    toIndonesian: string;
+  };
   className?: string;
 }) {
   const [isPending, startTransition] = useTransition();
@@ -23,22 +28,20 @@ export function LanguageToggle({
       disabled={isPending}
       onClick={() => startTransition(() => setLocaleAction(nextLocale))}
       className={cn(
-        "pixel-chip transition-colors hover:border-gold hover:text-gold disabled:opacity-60",
+        "pixel-chip cursor-pointer transition-colors duration-150 hover:border-gold hover:text-gold disabled:cursor-wait disabled:opacity-60",
         className,
       )}
       aria-label={
-        nextLocale === "en"
-          ? "Switch language to English"
-          : "Ganti bahasa ke Indonesia"
+        nextLocale === "en" ? labels.toEnglish : labels.toIndonesian
       }
-      title={nextLocale === "en" ? "English" : "Bahasa Indonesia"}
+      title={nextLocale === "en" ? labels.toEnglish : labels.toIndonesian}
     >
       <Languages className="size-3.5" aria-hidden />
       <span>{locale.toUpperCase()}</span>
       <span aria-hidden className="text-muted-foreground">
         /
       </span>
-      <span aria-hidden className="opacity-45">
+      <span aria-hidden className="text-muted-foreground">
         {nextLocale.toUpperCase()}
       </span>
     </button>

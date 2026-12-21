@@ -55,6 +55,7 @@
   --color-gold-bright: var(--gold-bright);
   --color-xp: var(--xp);
   --color-hp: var(--hp);
+  --color-hp-bright: var(--hp-bright);
   --color-success: var(--success);
   --color-info: var(--info);
   --color-arcane: var(--purple);
@@ -92,6 +93,7 @@
   --animate-bob: bob 3.4s ease-in-out infinite;
   --animate-feed-burst: feed-burst 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-rise: rise-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 /* Geist Pixel, self-hosted (weight 400 only, latin subset) for numbers. */
@@ -153,6 +155,8 @@
   --gold-bright: #f6d070;
   --xp: #5fc4bf;
   --hp: #cf563e;
+  /* Brighter hp for small danger text on dark wood (>= 4.5:1). */
+  --hp-bright: #f08a72;
   --success: #8fa94e;
   --info: #4f93b8;
   --purple: #9a7cc0;
@@ -230,9 +234,10 @@
         transparent 2px 6px
       );
     color: var(--parchment-ink);
+    --panel-inset: inset 0 0 0 2px rgba(255, 255, 255, 0.28);
     box-shadow:
       5px 5px 0 0 rgba(0, 0, 0, 0.45),
-      inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+      var(--panel-inset);
   }
 
   .pixel-panel-dark {
@@ -248,22 +253,37 @@
       ),
       linear-gradient(180deg, #473226 0%, #35241b 100%);
     color: var(--foreground);
+    --panel-inset: inset 0 2px 0 rgba(255, 235, 200, 0.08);
     box-shadow:
       5px 5px 0 0 rgba(0, 0, 0, 0.45),
-      inset 0 2px 0 rgba(255, 235, 200, 0.08);
+      var(--panel-inset);
   }
 
   .pixel-panel-teal {
     border: 3px solid var(--pixel-shadow);
     border-radius: 2px;
-    background-color: #2f7f7c;
+    background-color: #2b7572;
     background-image:
-      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.12), transparent 50%),
+      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.1), transparent 50%),
       repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 7px);
-    color: #f4ecd6;
+    color: #fffaf0;
+    --panel-inset: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
     box-shadow:
       5px 5px 0 0 rgba(0, 0, 0, 0.45),
-      inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+      var(--panel-inset);
+  }
+
+  /* Stepped hard shadow: reads as a thick pixel block, no blur. */
+  .pixel-panel-3d {
+    box-shadow:
+      5px 5px 0 0 #0b0705,
+      10px 10px 0 0 rgba(0, 0, 0, 0.28),
+      var(--panel-inset, none);
+  }
+
+  .motion-pause:hover,
+  .motion-pause:focus-within {
+    animation-play-state: paused;
   }
 
   .pixel-inset {
@@ -308,13 +328,13 @@
   }
 
   .banner-red {
-    background: #c9553d;
+    background: #b34431;
     color: #fff3dc;
   }
 
   .banner-teal {
-    background: #2f8a86;
-    color: #f4ecd6;
+    background: #256e6b;
+    color: #fffaf0;
   }
 
   /* ---------- Pixel progress bars ---------- */
@@ -442,6 +462,35 @@
     animation: feed-burst var(--duration-companion-feed) var(--easing-bounce);
   }
 
+  /* ---------- Boss reward confetti ---------- */
+  .confetti-burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .confetti-burst span {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    animation: confetti-fall 650ms ease-out both;
+  }
+
+  .confetti-burst span:nth-child(1) { top: 20%; left: 10%; --dx: 6px; --dy: -120px; --rot: 720deg; animation-delay: 0ms; }
+  .confetti-burst span:nth-child(2) { top: 36%; left: 24%; --dx: -4px; --dy: -110px; --rot: -680deg; animation-delay: 50ms; }
+  .confetti-burst span:nth-child(3) { top: 52%; left: 38%; --dx: 8px; --dy: -130px; --rot: 800deg; animation-delay: 100ms; }
+  .confetti-burst span:nth-child(4) { top: 26%; left: 52%; --dx: -6px; --dy: -100px; --rot: -720deg; animation-delay: 150ms; }
+  .confetti-burst span:nth-child(5) { top: 42%; left: 66%; --dx: 4px; --dy: -125px; --rot: 760deg; animation-delay: 200ms; }
+  .confetti-burst span:nth-child(6) { top: 58%; left: 80%; --dx: -2px; --dy: -115px; --rot: -700deg; animation-delay: 250ms; }
+  .confetti-burst span:nth-child(7) { top: 30%; left: 18%; --dx: 10px; --dy: -135px; --rot: 840deg; animation-delay: 300ms; }
+  .confetti-burst span:nth-child(8) { top: 46%; left: 32%; --dx: -8px; --dy: -105px; --rot: -740deg; animation-delay: 350ms; }
+  .confetti-burst span:nth-child(9) { top: 62%; left: 46%; --dx: 2px; --dy: -128px; --rot: 780deg; animation-delay: 400ms; }
+  .confetti-burst span:nth-child(10) { top: 34%; left: 60%; --dx: -10px; --dy: -122px; --rot: -820deg; animation-delay: 450ms; }
+  .confetti-burst span:nth-child(11) { top: 50%; left: 74%; --dx: 6px; --dy: -118px; --rot: 750deg; animation-delay: 500ms; }
+  .confetti-burst span:nth-child(12) { top: 64%; left: 88%; --dx: -6px; --dy: -132px; --rot: -790deg; animation-delay: 550ms; }
+
   /* ---------- Screen reader only ---------- */
   .sr-only {
     position: absolute;
@@ -467,16 +516,35 @@
     text-transform: uppercase;
     min-height: 2.25rem;
     padding-inline: 0.9rem;
-    box-shadow: 3px 3px 0 0 var(--pixel-shadow);
+    cursor: pointer;
+    box-shadow:
+      3px 3px 0 0 var(--pixel-shadow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
     transition:
       transform 80ms steps(2, end),
-      box-shadow 80ms steps(2, end),
-      background-color 120ms linear;
+      box-shadow 140ms ease,
+      background-color 140ms linear,
+      border-color 140ms linear,
+      color 140ms linear;
+  }
+
+  [data-slot="button"]:hover:not(:disabled) {
+    box-shadow:
+      4px 4px 0 0 var(--pixel-shadow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   [data-slot="button"]:active:not(:disabled) {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 0 var(--pixel-shadow);
+    box-shadow:
+      1px 1px 0 0 var(--pixel-shadow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  [data-slot="button"]:disabled {
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
   }
 
   [data-slot="button"][data-variant="default"] {
@@ -495,6 +563,10 @@
     color: var(--foreground);
   }
 
+  [data-slot="button"][data-variant="secondary"]:hover:not(:disabled) {
+    background: linear-gradient(180deg, #5c4533, #473125);
+  }
+
   [data-slot="button"][data-variant="outline"] {
     border-color: var(--pixel-shadow);
     background: var(--parchment);
@@ -511,8 +583,9 @@
     color: var(--muted-foreground);
   }
 
-  [data-slot="button"][data-variant="ghost"]:hover {
+  [data-slot="button"][data-variant="ghost"]:hover:not(:disabled) {
     background: var(--wood-light);
+    box-shadow: none;
     color: var(--foreground);
   }
 
@@ -520,6 +593,10 @@
     border-color: var(--pixel-shadow);
     background: linear-gradient(180deg, #d96a50, #b84731);
     color: #fff3dc;
+  }
+
+  [data-slot="button"][data-variant="destructive"]:hover:not(:disabled) {
+    background: linear-gradient(180deg, #e27a61, #c4533c);
   }
 
   [data-slot="input"],
@@ -621,13 +698,58 @@
   }
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* Solid scrims over modals/sheets; keep pixel UI free of glass blur. */
+[data-slot="dialog-overlay"],
+[data-slot="sheet-overlay"],
+[data-slot="alert-dialog-overlay"] {
+  background-color: rgba(12, 8, 5, 0.74);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .animate-float,
+  .animate-float-slow,
+  .animate-bob,
+  .animate-blink,
+  .animate-shimmer,
+  .animate-pulse-soft,
+  .animate-rise,
+  .companion-feed-burst {
+    animation: none !important;
+  }
+
+  .confetti-burst {
+    display: none;
   }
 }

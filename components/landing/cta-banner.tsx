@@ -9,39 +9,56 @@ export function CtaBanner({ t }: { t: Dictionary }) {
   return (
     <section className="pb-20 sm:pb-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="pixel-panel relative overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16">
-          <PixelSprite
-            name="coin"
-            size={40}
-            className="absolute top-6 left-6 animate-float opacity-90 sm:top-8 sm:left-10"
-          />
-          <PixelSprite
-            name="star"
-            size={30}
-            className="absolute top-8 right-8 animate-float-slow opacity-80 sm:right-14"
-          />
-          <PixelSprite
-            name="chest"
-            size={54}
-            className="absolute -bottom-1 left-1/2 hidden -translate-x-1/2 opacity-20 sm:block"
+        <div className="pixel-panel-dark pixel-panel-3d relative overflow-hidden">
+          <div
+            aria-hidden
+            className="pixel-grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_right,black,transparent_72%)]"
           />
 
-          <span className="banner banner-red relative z-10 text-[0.65rem]">
-            Season 01
-          </span>
-          <h2 className="relative z-10 mx-auto mt-6 max-w-2xl text-3xl leading-tight text-parchment-ink sm:text-4xl">
-            {t.landing.ctaTitle}
-          </h2>
-          <p className="relative z-10 mx-auto mt-4 max-w-xl text-parchment-muted">
-            {t.landing.ctaSubtitle}
-          </p>
-          <div className="relative z-10 mt-8 flex justify-center">
-            <Button asChild size="lg">
-              <Link href="/register">
-                <Sparkles aria-hidden />
-                {t.landing.ctaButton}
-              </Link>
-            </Button>
+          <div className="relative grid gap-8 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+            <div className="min-w-0">
+              <span className="banner banner-red text-[0.6rem]">
+                {t.landing.seasonLabel}
+              </span>
+              <h2 className="mt-5 max-w-xl text-3xl leading-tight text-balance text-foreground text-pixel-shadow sm:text-4xl">
+                {t.landing.ctaTitle}
+              </h2>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {t.landing.ctaSubtitle}
+              </p>
+              <div className="mt-7">
+                <Button asChild size="lg">
+                  <Link href="/register">
+                    <Sparkles aria-hidden />
+                    {t.landing.ctaButton}
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div
+              aria-hidden
+              className="relative mx-auto flex w-full max-w-xs items-end justify-center pb-2 md:justify-end"
+            >
+              <div className="pixel-panel relative z-10 translate-x-2 px-4 py-3 shadow-pixel-lg">
+                <PixelSprite name="chest" size={112} className="pixelated" />
+              </div>
+              <PixelSprite
+                name="coin"
+                size={34}
+                className="absolute top-2 left-2 z-20 animate-float-slow motion-pause drop-shadow-[3px_3px_0_rgba(0,0,0,0.45)]"
+              />
+              <PixelSprite
+                name="coin"
+                size={24}
+                className="absolute top-12 right-3 z-20 rotate-12 drop-shadow-[2px_2px_0_rgba(0,0,0,0.45)]"
+              />
+              <PixelSprite
+                name="star"
+                size={28}
+                className="absolute bottom-0 left-8 z-20 opacity-90"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -16,9 +16,9 @@ export function AuthPanel({
 
   return (
     <div className="w-full max-w-md">
-      <div className="pixel-panel relative px-6 pt-10 pb-6 sm:px-8 sm:pb-8">
+      <div className="pixel-panel pixel-panel-3d relative px-6 pt-10 pb-6 sm:px-8 sm:pb-8">
         <span className="banner banner-red absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
-          {isLogin ? "LOGIN" : "NEW HERO"}
+          {isLogin ? t.auth.badgeLogin : t.auth.badgeRegister}
         </span>
 
         <div className="mt-2 text-center">

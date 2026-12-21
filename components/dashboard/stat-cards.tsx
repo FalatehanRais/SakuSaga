@@ -66,19 +66,19 @@ export function StatCards({
   ];
 
   return (
-    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr_1fr]">
       {stats.map((stat) => {
         const isGood = stat.goodWhenUp ? stat.change >= 0 : stat.change < 0;
         const isUp = stat.change >= 0;
         return (
-          <article key={stat.key} className="pixel-panel p-4">
+          <article key={stat.key} className="pixel-panel min-w-0 p-4">
             <div className="flex items-start justify-between gap-2">
               <span className="grid size-9 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm">
                 <stat.icon className="size-4" aria-hidden />
               </span>
               <span
                 className={cn(
-                  "inline-flex items-center gap-1 border-2 border-parchment-ink/20 px-1.5 py-0.5 font-number text-[0.85rem] leading-none font-bold",
+                  "inline-flex items-center gap-1 whitespace-nowrap border-2 border-parchment-ink/20 px-1.5 py-0.5 font-number text-[0.85rem] leading-none font-bold",
                   isGood
                     ? "bg-success/25 text-[#3f5f1d]"
                     : "bg-destructive/15 text-[#8a2f20]",
@@ -90,10 +90,10 @@ export function StatCards({
             <p className="mt-3 text-[0.7rem] text-parchment-muted">
               {stat.label}
             </p>
-            <p className="mt-1 font-number text-[1.4rem] leading-tight font-bold text-parchment-ink sm:text-[1.6rem]">
+            <p className="mt-1 font-number text-[1.4rem] leading-tight font-bold break-words text-parchment-ink sm:text-[1.6rem]">
               {formatCurrency(stat.value, locale)}
             </p>
-            <p className="mt-1 text-[0.6rem] text-parchment-muted/80">
+            <p className="mt-1 text-[0.6rem] text-parchment-muted">
               {t.dashboard.vsLastMonth}
             </p>
           </article>

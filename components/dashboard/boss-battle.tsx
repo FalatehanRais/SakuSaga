@@ -84,36 +84,10 @@ export function BossBattle({
         />
 
         {confetti && (
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {[...Array(12)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute rounded-full bg-gold"
-                style={{
-                  top: `${20 + (i % 4) * 15}%`,
-                  left: `${10 + (i % 6) * 14}%`,
-                  width: "6px",
-                  height: "6px",
-                  animation: `confetti-${i} 0.6s ${(i * 50)}ms ease-out forwards`,
-                }}
-              />
+          <div className="confetti-burst" aria-hidden>
+            {[...Array(12)].map((_, index) => (
+              <span key={index} />
             ))}
-            <style dangerouslySetInnerHTML={{
-              __html: [
-                "@keyframes confetti-0{to{transform:translate(6px,-120px) rotate(720deg);opacity:0}}",
-                "@keyframes confetti-1{to{transform:translate(-4px,-110px) rotate(-680deg);opacity:0}}",
-                "@keyframes confetti-2{to{transform:translate(8px,-130px) rotate(800deg);opacity:0}}",
-                "@keyframes confetti-3{to{transform:translate(-6px,-100px) rotate(-720deg);opacity:0}}",
-                "@keyframes confetti-4{to{transform:translate(4px,-125px) rotate(760deg);opacity:0}}",
-                "@keyframes confetti-5{to{transform:translate(-2px,-115px) rotate(-700deg);opacity:0}}",
-                "@keyframes confetti-6{to{transform:translate(10px,-135px) rotate(840deg);opacity:0}}",
-                "@keyframes confetti-7{to{transform:translate(-8px,-105px) rotate(-740deg);opacity:0}}",
-                "@keyframes confetti-8{to{transform:translate(2px,-128px) rotate(780deg);opacity:0}}",
-                "@keyframes confetti-9{to{transform:translate(-10px,-122px) rotate(-820deg);opacity:0}}",
-                "@keyframes confetti-10{to{transform:translate(6px,-118px) rotate(750deg);opacity:0}}",
-                "@keyframes confetti-11{to{transform:translate(-6px,-132px) rotate(-790deg);opacity:0}}",
-              ].join(""),
-            }} />
           </div>
         )}
 
@@ -122,7 +96,7 @@ export function BossBattle({
             {t.dashboard.bossTitle}
           </span>
           {enraged ? (
-            <span className="pixel-chip border-hp text-hp uppercase" aria-live="polite">
+            <span className="pixel-chip border-hp text-hp-bright uppercase" aria-live="polite">
               {t.dashboard.bossEnraged}
             </span>
           ) : null}
@@ -155,12 +129,12 @@ export function BossBattle({
         <div className="mt-4">
           <div className="flex items-center justify-between font-heading text-[0.6rem] text-muted-foreground">
             <span>{t.dashboard.bossHp}</span>
-            <span className={cn("font-number text-[0.95rem] leading-none font-bold", enraged ? "text-hp" : "text-gold")} aria-live="polite">
+            <span className={cn("font-number text-[0.95rem] leading-none font-bold", enraged ? "text-hp-bright" : "text-gold")} aria-live="polite">
               {hpPercent}%
             </span>
           </div>
-          <div className="hp-track mt-1.5 h-4" role="progressbar" aria-valuenow={hpPercent} aria-valuemin={0} aria-valuemax={100} aria-label={`${localized(boss.name, locale)} HP ${hpPercent}% tersisa`}>
-            <div className={cn("hp-fill", enraged && "animate-pulse", defeated && "bg-success")} style={{ width: `${hpPercent}%` }} />
+          <div className="hp-track mt-1.5 h-4" role="progressbar" aria-valuenow={hpPercent} aria-valuemin={0} aria-valuemax={100} aria-label={`${localized(boss.name, locale)} ${t.dashboard.bossHp} ${hpPercent}%`}>
+            <div className={cn("hp-fill", enraged && "animate-pulse-soft", defeated && "bg-success")} style={{ width: `${hpPercent}%` }} />
           </div>
           <div className="mt-1 flex justify-between font-number text-[1.05rem] leading-none font-bold text-muted-foreground">
             <span>{formatCurrencyCompact(boss.hp, locale)}</span>

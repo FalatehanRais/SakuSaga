@@ -75,7 +75,7 @@ export function TransactionBook({
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t.pages.transactionsSearch}
             aria-label={t.pages.transactionsSearch}
-            className="h-9 border-parchment-ink/40 bg-parchment/60 pl-8 text-xs text-parchment-ink placeholder:text-parchment-muted/70"
+            className="h-9 border-parchment-ink/40 bg-parchment/70 pl-8 text-xs text-parchment-ink placeholder:text-parchment-muted"
           />
         </div>
 
