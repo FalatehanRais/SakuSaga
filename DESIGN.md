@@ -179,30 +179,41 @@ Gunakan `text-gold`, `text-xp`, `text-hp` untuk variasi semantik.
 ### Animasi
 
 `animate-float`, `animate-float-slow`, `animate-bob`, `animate-blink`,
-`animate-shimmer`, `animate-rise` (entrance 240ms), `confetti-burst` (12 kotak
-CSS, tanpa style inline) — didefinisikan di `@theme`/`globals.css` dan
-dimatikan di `@media (prefers-reduced-motion: reduce)`. Tambahkan
-`motion-pause` pada elemen ambient agar berhenti saat hover/focus.
+`animate-shimmer`, `animate-rise` (entrance 240ms; `rise-in`), `landing-fade`
+(opacity 0→1 + naik 6px), `header-drop` (opacity 0→1 + turun 8px),
+`confetti-burst` (12 kotak CSS, tanpa style inline) — didefinisikan di
+`@theme`/`globals.css` dan dimatikan di `@media (prefers-reduced-motion:
+reduce)`. Tambahkan `motion-pause` pada elemen ambient agar berhenti saat
+hover/focus.
 
 - **Intro situs** (`SiteIntro` di `app/page.tsx`): overlay kayu penuh selama
   ~1,5 dtk lalu keluar 240ms (`intro-exit`), bisa dilewati lewat tombol
-  `t.common.skipIntro`, klik/tap, atau tombol keyboard apa pun. Timer keluar
-  dimiliki CSS (fallback tanpa JS); `prefers-reduced-motion` menyembunyikan
-  overlay sepenuhnya.
+  `t.common.skipIntro`, klik/tap, atau tombol keyboard apa pun.
+  `prefers-reduced-motion` menyembunyikan overlay sepenuhnya. Tanpa JS, CSS
+  memiliki hold + exit (delay 1500ms); dengan JS, CSS memakai fallback 5000ms
+  (`@media (scripting: enabled)`) dan JS mengambil alih exit setelah hidrasi
+  dengan sisa waktu hold dihitung dari `performance.now()`.
 - **Handoff intro → entrance landing**: `SiteIntro` menandai
   `documentElement.dataset.intro = "exiting"` dan mengirim event
   `sakusaga:intro-exit` (konstanta di `components/landing/intro-event.ts`) tepat
   saat overlay mulai keluar. `LandingMotion` (client, tanpa UI) menambahkan
-  `.landing-live` ke `[data-landing-root]` setelah event/fallback, sehingga
-  `.hero-rise` (6 elemen hero, stagger `animationDelay` 0–200ms) dan
-  `.site-header-drop` (header turun 200ms) baru beranimasi saat terlihat.
-  Tanpa JS atau reduced-motion, konten tetap terlihat statis (tidak ada state
-  tersembunyi di server HTML).
+  `.landing-armed` ke `[data-landing-root]` saat hidrasi di bawah overlay,
+  sehingga hero, header, dan item `data-reveal` ditahan di `opacity: 0` (tidak
+  ada kilatan dari keadaan terlihat). Setelah event/fallback, `.landing-live`
+  ditambahkan: 6 elemen `.hero-rise` dan item in-view menganimasikan
+  `landing-fade` 240ms (opacity 0→1 + naik 6px, `backwards`, stagger
+  `animationDelay` 0–200ms), sedangkan `.site-header-drop` turun halus 8px
+  dengan fade 200ms. Jika hidrasi terlambat setelah intro CSS selesai (atau
+  elemen intro tidak ada), `LandingMotion` tidak memasang `.landing-armed`/
+  `.landing-live` agar konten SSR yang sudah terlihat tidak berkedip atau
+  mengulang entrance. Tanpa JS atau reduced-motion, konten tetap terlihat
+  statis (tidak ada state tersembunyi di server HTML).
 - **Scroll reveal**: atribut `data-reveal` pada heading/kartu landing
-  menganimasikan `rise-in` 240ms (`backwards`) saat `IntersectionObserver`
+  menganimasikan `landing-fade` 240ms (`backwards`) saat `IntersectionObserver`
   menambahkan `.is-revealed` (sekali per elemen, stagger via `animationDelay`).
-  Elemen yang sudah di viewport saat intro selesai langsung `is-revealed`;
-  tanpa `IntersectionObserver` konten tetap tampil.
+  Selama belum revealed, `.landing-armed` menahannya di `opacity: 0`; elemen
+  yang sudah di viewport saat intro selesai langsung `is-revealed`; tanpa
+  `IntersectionObserver` semua item langsung `is-revealed`.
 - **Ambient pause**: elemen `data-ambient` (float di hero & koin CTA) dijeda
   oleh `IntersectionObserver` saat offscreen (`data-paused="true"`), kelas
   `.landing-page-hidden` saat tab tersembunyi, dan hover/focus di dalam

@@ -475,8 +475,15 @@
         transparent 2px 22px
       ),
       linear-gradient(180deg, #33231a 0%, #221710 100%);
-    /* Keep delay in sync with HOLD_MS in site-intro.tsx; no-JS fallback. */
+    /* CSS holds the intro when JS is unavailable; JS takes over after hydration. */
     animation: intro-exit 240ms cubic-bezier(0.4, 0, 1, 1) 1500ms forwards;
+  }
+
+  @media (scripting: enabled) {
+    .site-intro {
+      /* Long fallback so hydration normally drives the exit; 5s if JS stalls. */
+      animation-delay: 5000ms;
+    }
   }
 
   .site-intro--leaving {
@@ -758,10 +765,21 @@
   }
 }
 
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes header-drop {
   from {
     opacity: 0;
-    transform: translateY(-100%);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -841,17 +859,21 @@
   }
 }
 
-/* Landing motion: visible by default; JS adds .landing-live / .is-revealed. */
-.landing-live .hero-rise {
-  animation: rise-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+/* Landing motion: JS arms the page under the intro overlay, so elements hold
+   at opacity 0 and fade in smoothly instead of flashing from a visible state. */
+.landing-armed [data-reveal]:not(.is-revealed),
+.landing-armed:not(.landing-live) .hero-rise,
+.landing-armed:not(.landing-live) .site-header-drop {
+  opacity: 0;
+}
+
+.landing-live .hero-rise,
+[data-reveal].is-revealed {
+  animation: landing-fade 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .landing-live .site-header-drop {
-  animation: header-drop 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-
-[data-reveal].is-revealed {
-  animation: rise-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation: header-drop 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Unlayered so pause wins over Tailwind's animate-* shorthand utilities. */

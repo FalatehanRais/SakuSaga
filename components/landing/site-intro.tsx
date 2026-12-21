@@ -6,7 +6,9 @@ import { INTRO_EXIT_EVENT } from "@/components/landing/intro-event";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { cn } from "@/lib/utils";
 
+// Total hold before the exit; mirrors the CSS no-JS delay.
 const HOLD_MS = 1500;
+// Exit duration; mirrors .site-intro--leaving in app/globals.css.
 const EXIT_MS = 240;
 
 type IntroPhase = "playing" | "leaving" | "gone";
@@ -33,24 +35,36 @@ export function SiteIntro({
     window.dispatchEvent(new Event(INTRO_EXIT_EVENT));
   }, []);
 
-  // CSS owns the auto-dismiss timing (no-JS fallback); JS only cleans up
-  // and hands off to the landing entrance at the same moment.
+  // CSS provides a late fallback when JS is unavailable; once hydrated, JS
+  // drives the exit so the hero entrance starts in the same frame.
   useEffect(() => {
+    const element = overlayRef.current;
+    if (!element) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("gone");
       announceExit();
       return;
     }
 
-    const handoff = window.setTimeout(announceExit, HOLD_MS);
-    const fallback = window.setTimeout(() => {
-      announceExit();
+    const style = getComputedStyle(element);
+    if (style.visibility === "hidden") {
       setPhase("gone");
-    }, HOLD_MS + EXIT_MS + 500);
-    return () => {
-      window.clearTimeout(handoff);
-      window.clearTimeout(fallback);
-    };
+      announceExit();
+      return;
+    }
+    if (style.transform !== "none") {
+      // The CSS fallback exit already started before hydration.
+      announceExit();
+      const fallback = window.setTimeout(() => setPhase("gone"), EXIT_MS + 120);
+      return () => window.clearTimeout(fallback);
+    }
+
+    const remaining = Math.max(0, HOLD_MS - performance.now());
+    const handoff = window.setTimeout(() => {
+      setPhase((current) => (current === "playing" ? "leaving" : current));
+      announceExit();
+    }, remaining);
+    return () => window.clearTimeout(handoff);
   }, [announceExit]);
 
   useEffect(() => {
@@ -88,6 +102,14 @@ export function SiteIntro({
       ref={overlayRef}
       className={cn("site-intro", phase === "leaving" && "site-intro--leaving")}
       onPointerDown={skip}
+      onAnimationStart={(event) => {
+        if (
+          event.target === event.currentTarget &&
+          event.animationName === "intro-exit"
+        ) {
+          announceExit();
+        }
+      }}
       onAnimationEnd={(event) => {
         if (
           event.target === event.currentTarget &&

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import { INTRO_EXIT_EVENT } from "@/components/landing/intro-event";
 
-// Safety net if hydration happens after the intro already finished.
+// Safety net if the intro exit event is missed.
 const INTRO_FALLBACK_MS = 2600;
 
 export function LandingMotion() {
@@ -21,17 +21,34 @@ export function LandingMotion() {
       root.querySelectorAll<HTMLElement>("[data-ambient]"),
     );
 
+    // If hydration lands after the CSS intro already began its exit, the page
+    // underneath is visible: keep it static instead of replaying entrances.
+    const intro = document.querySelector<HTMLElement>(".site-intro");
+    const introStyle = intro ? getComputedStyle(intro) : null;
+    const introSettled =
+      !intro ||
+      introStyle?.visibility === "hidden" ||
+      (introStyle !== null && introStyle.transform !== "none");
+
     let revealObserver: IntersectionObserver | null = null;
     let ambientObserver: IntersectionObserver | null = null;
     let fallbackTimer: number | null = null;
     let started = false;
+
+    // Hide content just before it fades in, while the overlay still covers it.
+    if (!introSettled) root.classList.add("landing-armed");
 
     const startReveal = () => {
       if (started) return;
       started = true;
       root.classList.add("landing-live");
 
-      if (typeof IntersectionObserver === "undefined") return;
+      if (typeof IntersectionObserver === "undefined") {
+        for (const element of revealElements) {
+          element.classList.add("is-revealed");
+        }
+        return;
+      }
 
       const inView = (element: HTMLElement) => {
         const rect = element.getBoundingClientRect();
@@ -93,11 +110,13 @@ export function LandingMotion() {
       }
     };
 
-    if (document.documentElement.dataset.intro === "exiting") {
-      startReveal();
-    } else {
-      window.addEventListener(INTRO_EXIT_EVENT, onIntroExit, { once: true });
-      fallbackTimer = window.setTimeout(onIntroExit, INTRO_FALLBACK_MS);
+    if (!introSettled) {
+      if (document.documentElement.dataset.intro === "exiting") {
+        startReveal();
+      } else {
+        window.addEventListener(INTRO_EXIT_EVENT, onIntroExit, { once: true });
+        fallbackTimer = window.setTimeout(onIntroExit, INTRO_FALLBACK_MS);
+      }
     }
 
     return () => {
