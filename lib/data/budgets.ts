@@ -6,7 +6,7 @@ import { toDateInput } from "@/lib/date-range";
 import { computeBossState } from "@/lib/game";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isDemoMode } from "@/lib/demo";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import type {
   Budget,
   Boss,
@@ -56,11 +56,12 @@ export async function getBudgetOverview({
   categories,
   bossName,
 }: {
-  categories: Category[];
+  /** Accepts a pending promise so category loading overlaps the budget queries. */
+  categories: Category[] | Promise<Category[]>;
   bossName: Localized;
 }): Promise<BudgetOverview> {
   if (!isSupabaseConfigured || (await isDemoMode())) {
-    const items = joinCategories(demoBudgets, categories);
+    const items = joinCategories(demoBudgets, await categories);
     const totalLimit = items.reduce((sum, item) => sum + item.limit, 0);
     const totalSpent = items.reduce((sum, item) => sum + item.spent, 0);
 
@@ -84,23 +85,25 @@ export async function getBudgetOverview({
     new Date(now.getFullYear(), now.getMonth() + 1, 0),
   );
 
-  const [budgetResult, expenseResult, battleResult] = await Promise.all([
-    supabase
-      .from("budgets")
-      .select("category_id, amount")
-      .eq("month", monthStart),
-    supabase
-      .from("transactions")
-      .select("category_id, amount, occurred_on")
-      .eq("type", "expense")
-      .gte("occurred_on", monthStart)
-      .lte("occurred_on", monthEnd),
-    supabase
-      .from("boss_battles")
-      .select("status, reward_claimed_at")
-      .eq("month", monthStart)
-      .maybeSingle<{ status: string; reward_claimed_at: string | null }>(),
-  ]);
+  const [resolvedCategories, budgetResult, expenseResult, battleResult] =
+    await Promise.all([
+      categories,
+      supabase
+        .from("budgets")
+        .select("category_id, amount")
+        .eq("month", monthStart),
+      supabase
+        .from("transactions")
+        .select("category_id, amount, occurred_on")
+        .eq("type", "expense")
+        .gte("occurred_on", monthStart)
+        .lte("occurred_on", monthEnd),
+      supabase
+        .from("boss_battles")
+        .select("status, reward_claimed_at")
+        .eq("month", monthStart)
+        .maybeSingle<{ status: string; reward_claimed_at: string | null }>(),
+    ]);
 
   const budgetRows = (budgetResult.data ?? []) as BudgetRow[];
   const expenseRows = (expenseResult.data ?? []) as ExpenseRow[];
@@ -126,7 +129,7 @@ export async function getBudgetOverview({
       limit: Number(row.amount) || 0,
       spent: spentByCategory.get(row.category_id) ?? 0,
     })),
-    categories,
+    resolvedCategories,
   ).sort((a, b) => b.spent - a.spent);
 
   const totalLimit = items.reduce((sum, item) => sum + item.limit, 0);
@@ -167,26 +170,22 @@ export async function getBudgetOverview({
   // Ensure a boss_battles row exists for the current month when a budget is set.
   // Status follows the computed HP: defeated when hp <= 0, otherwise active.
   if (boss && totalLimit > 0 && !battleRow) {
-    const { error: insertError } = await supabase
-      .from("boss_battles")
-      .insert({
-        user_id: (await supabase.auth.getUser()).data?.user?.id,
-        month: monthStart,
-        max_hp: boss.maxHp,
-        hp: boss.hp,
-        status: boss.hp <= 0 ? "defeated" : "active",
-      });
-
-    if (!insertError) {
-      // Re-query to get the authoritative status for the UI.
-      const { data: refreshed } = await supabase
+    const user = await getAuthUser();
+    if (user) {
+      const status = boss.hp <= 0 ? "defeated" : "active";
+      const { data: inserted } = await supabase
         .from("boss_battles")
+        .insert({
+          user_id: user.id,
+          month: monthStart,
+          max_hp: boss.maxHp,
+          hp: boss.hp,
+          status,
+        })
         .select("status, reward_claimed_at")
-        .eq("month", monthStart)
         .maybeSingle<{ status: string; reward_claimed_at: string | null }>();
-      if (refreshed) {
-        battleRow = refreshed;
-      }
+
+      battleRow = inserted ?? { status, reward_claimed_at: null };
     }
   }
 

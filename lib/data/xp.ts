@@ -2,7 +2,7 @@ import { toDateInput } from "@/lib/date-range";
 import { GOLD_REWARDS, XP_REWARDS } from "@/lib/game/xp";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isDemoMode } from "@/lib/demo";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 
 /** How many closed days the lazy budget check looks back. */
 const DAILY_BUDGET_LOOKBACK = 7;
@@ -81,9 +81,7 @@ export async function awardTransactionXp(
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     return;
@@ -125,9 +123,7 @@ export async function awardDailyBudgetXp(): Promise<void> {
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     return;
@@ -231,9 +227,7 @@ export async function revertTransactionXp(
   }
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     return false;

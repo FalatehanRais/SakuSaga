@@ -18,11 +18,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BudgetsPage() {
   const { locale, t } = await getI18n();
-  const categories = await getCategories();
-  const overview = await getBudgetOverview({
-    categories,
-    bossName: { id: t.dashboard.bossName, en: t.dashboard.bossName },
-  });
+  const categoriesPromise = getCategories();
+  const [categories, overview] = await Promise.all([
+    categoriesPromise,
+    getBudgetOverview({
+      categories: categoriesPromise,
+      bossName: { id: t.dashboard.bossName, en: t.dashboard.bossName },
+    }),
+  ]);
 
   const expenseCategories = categories.filter(
     (category) => category.type === "expense",

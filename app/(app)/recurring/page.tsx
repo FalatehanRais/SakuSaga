@@ -26,8 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RecurringPage() {
   const { locale, t } = await getI18n();
-  const categories = await getCategories();
-  const rules = await getRecurringRules(categories);
+  const categoriesPromise = getCategories();
+  const [categories, rules] = await Promise.all([
+    categoriesPromise,
+    getRecurringRules(categoriesPromise),
+  ]);
   const active = rules.filter((rule) => rule.active);
 
   const monthlyFactor = { daily: 30, weekly: 52 / 12, monthly: 1, yearly: 1 / 12 } as const;

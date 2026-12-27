@@ -2,7 +2,7 @@ import { toDateInput } from "@/lib/date-range";
 import { quests as demoQuests } from "@/lib/data/mock";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isDemoMode } from "@/lib/demo";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import type { Quest } from "@/lib/types/finance";
 
 interface QuestTemplateRow {
@@ -107,14 +107,13 @@ export async function getQuests(): Promise<Quest[]> {
     return demoQuests;
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     return demoQuests;
   }
+
+  const supabase = await createClient();
 
   const now = new Date();
   const today = toDateInput(now);

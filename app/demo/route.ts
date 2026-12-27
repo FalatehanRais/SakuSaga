@@ -15,11 +15,12 @@ function redirectTo(path: string) {
 export async function GET() {
   if (isSupabaseConfigured) {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const signedIn = await supabase.auth
+      .getClaims()
+      .then(({ data, error }) => Boolean(!error && data?.claims))
+      .catch(() => false);
 
-    if (user) {
+    if (signedIn) {
       return redirectTo("/dashboard");
     }
   }

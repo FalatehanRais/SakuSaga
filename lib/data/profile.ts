@@ -6,7 +6,7 @@ import {
 } from "@/lib/data/mock";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isDemoMode } from "@/lib/demo";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import type { Companion, Player } from "@/lib/types/finance";
 
 export interface Viewer {
@@ -80,14 +80,13 @@ export const getViewer = cache(async (): Promise<Viewer> => {
     return demoViewer;
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     return { ...demoViewer, email: null, demo: false };
   }
+
+  const supabase = await createClient();
 
   const [{ data: profileRow }, { data: companionRow }] = await Promise.all([
     supabase

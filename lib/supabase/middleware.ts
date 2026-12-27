@@ -47,9 +47,18 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Verify the JWT claims locally (JWKS) when the project uses asymmetric
+  // signing keys; symmetric projects still fall back to Auth inside the SDK.
+  // This avoids a Supabase Auth round-trip on every navigation and prefetch.
+  let claims: { sub?: unknown } | null = null;
+  try {
+    const { data, error } = await supabase.auth.getClaims();
+    claims = error ? null : (data?.claims ?? null);
+  } catch {
+    // An unreadable or unverifiable token counts as signed out.
+    claims = null;
+  }
+  const user = claims;
 
   const path = request.nextUrl.pathname;
   const isProtected = protectedPrefixes.some(

@@ -278,6 +278,9 @@ bergeser 2px dan shadow mengecil (sensasi ditekan).
 - Topbar: breadcrumb halaman, streak, gold, toggle bahasa, avatar dropdown.
 - Konten: `max-w-7xl`, padding `p-4 sm:p-6 lg:p-8`, jarak antar section
   `space-y-5`.
+- Navigasi antar halaman aplikasi menampilkan skeleton statis
+  `app/(app)/loading.tsx` (judul, 3 kartu, panel) agar perpindahan terasa
+  instan; tanpa animasi dan tanpa teks baru selain `t.common.loading`.
 
 ### Grid umum
 

@@ -3,7 +3,7 @@ import { achievements as demoAchievements } from "@/lib/data/mock";
 import { getXpProgress } from "@/lib/game";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isDemoMode } from "@/lib/demo";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import type { Achievement } from "@/lib/types/finance";
 
 interface AchievementRow {
@@ -109,14 +109,13 @@ export async function getAchievements(): Promise<Achievement[]> {
     return demoAchievements;
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     return demoAchievements;
   }
+
+  const supabase = await createClient();
 
   const now = new Date();
   const monthStart = toDateInput(

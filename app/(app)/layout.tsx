@@ -9,8 +9,7 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { locale, t } = await getI18n();
-  const viewer = await getViewer();
+  const [{ locale, t }, viewer] = await Promise.all([getI18n(), getViewer()]);
 
   if (!viewer.demo && !viewer.authenticated) {
     redirect("/login");

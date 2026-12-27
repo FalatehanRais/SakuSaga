@@ -176,7 +176,10 @@ Kalimat posisi:
 
 - Email + password via Supabase Auth.
 - Register menyimpan `display_name` di metadata; trigger membuat profil.
-- Session di-refresh middleware; route aplikasi dilindungi.
+- Session di-refresh middleware; route aplikasi dilindungi. Verifikasi sesi
+  memakai klaim JWT (verifikasi lokal via JWKS untuk signing key asimetris,
+  fallback server Auth untuk simetris) dan di-cache per request agar tidak ada
+  panggilan Auth berulang saat render/navigasi.
 - Halaman login/register menampilkan mode demo jika Supabase belum dikonfigurasi.
 - Reset password: `/forgot-password` mengirim tautan, tautan mendarat di
   `/auth/recovery` (tukar kode → session), lalu `/reset-password` menyimpan

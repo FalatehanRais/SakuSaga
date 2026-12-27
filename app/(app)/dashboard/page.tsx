@@ -31,19 +31,25 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DashboardPage() {
   const { locale, t } = await getI18n();
-  const { player, companion } = await getViewer();
-  const categories = await getCategories();
-  const [recentTransactions, summary, spendingSeries, budgetOverview, quests] =
-    await Promise.all([
-      getTransactions({ limit: 5 }),
-      getMonthlySummary(),
-      getSpendingSeries(14),
-      getBudgetOverview({
-        categories,
-        bossName: { id: t.dashboard.bossName, en: t.dashboard.bossName },
-      }),
-      getQuests(),
-    ]);
+  const bossName = { id: t.dashboard.bossName, en: t.dashboard.bossName };
+  const categoriesPromise = getCategories();
+  const [
+    { player, companion },
+    categories,
+    recentTransactions,
+    summary,
+    spendingSeries,
+    budgetOverview,
+    quests,
+  ] = await Promise.all([
+    getViewer(),
+    categoriesPromise,
+    getTransactions({ limit: 5 }),
+    getMonthlySummary(),
+    getSpendingSeries(14),
+    getBudgetOverview({ categories: categoriesPromise, bossName }),
+    getQuests(),
+  ]);
   const topCategories = budgetOverview.items.slice(0, 5);
   const dailyQuests = quests.filter((quest) => quest.type === "daily");
   const now = new Date();

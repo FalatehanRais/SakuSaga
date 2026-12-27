@@ -15,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function QuestsPage() {
   const { locale, t } = await getI18n();
-  const { player } = await getViewer();
-  const quests = await getQuests();
+  const [{ player }, quests] = await Promise.all([getViewer(), getQuests()]);
   const daily = quests.filter((quest) => quest.type === "daily");
   const weekly = quests.filter((quest) => quest.type === "weekly");
   const totalXp = quests.reduce((sum, quest) => sum + quest.rewardXp, 0);
