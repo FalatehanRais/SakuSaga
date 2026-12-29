@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
 
 import { signOut } from "@/app/(auth)/actions";
 import { Logo } from "@/components/brand/logo";
@@ -52,6 +52,12 @@ type NavItem = {
   label: string;
   icon: typeof LayoutDashboard;
 };
+
+// The App Router runtime upgrades a hovered prefetch to a full payload when
+// `experimental.dynamicOnHover` is enabled, but next/link's shared type omits it.
+const HoverPrefetchLink = Link as unknown as ComponentType<
+  React.ComponentProps<typeof Link> & { unstable_dynamicOnHover?: boolean }
+>;
 
 function getNavGroups(t: Dictionary) {
   return [
@@ -159,9 +165,11 @@ function SidebarContent({
               {group.items.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <Link
+                  <HoverPrefetchLink
                     key={item.href}
                     href={item.href}
+                    prefetch={active ? false : null}
+                    unstable_dynamicOnHover
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
                     className={cn(
@@ -179,7 +187,7 @@ function SidebarContent({
                         className="ml-auto size-1.5 bg-pixel-shadow"
                       />
                     ) : null}
-                  </Link>
+                  </HoverPrefetchLink>
                 );
               })}
             </div>
@@ -188,8 +196,10 @@ function SidebarContent({
       </nav>
 
       <div className="shrink-0 border-t-2 border-pixel-shadow p-3">
-        <Link
+        <HoverPrefetchLink
           href="/settings"
+          prefetch={isActive(pathname, "/settings") ? false : null}
+          unstable_dynamicOnHover
           onClick={onNavigate}
           className={cn(
             "flex items-center gap-2.5 border-2 px-2.5 py-2 font-heading text-[0.65rem] tracking-[0.06em] uppercase transition-colors duration-150",
@@ -200,7 +210,7 @@ function SidebarContent({
         >
           <Settings className="size-4" aria-hidden />
           {t.nav.settings}
-        </Link>
+        </HoverPrefetchLink>
         <form action={signOut} className="mt-1">
           <Button
             type="submit"
@@ -350,6 +360,7 @@ export function AppShell({
                 <DropdownMenuItem asChild>
                   <Link
                     href="/settings"
+                    prefetch={false}
                     className="flex cursor-pointer items-center gap-2 px-2 py-2"
                   >
                     <Settings className="size-4" aria-hidden />
@@ -359,6 +370,7 @@ export function AppShell({
                 <DropdownMenuItem asChild>
                   <Link
                     href="/companion"
+                    prefetch={false}
                     className="flex cursor-pointer items-center gap-2 px-2 py-2"
                   >
                     <Egg className="size-4" aria-hidden />

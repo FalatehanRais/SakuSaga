@@ -216,6 +216,8 @@ Restart `npm run dev` setelah mengubah env.
    transaksi → lupa password → reset → ekspor data → hapus akun.
 
 Tidak ada build step khusus; `npm run build` sudah dipakai Vercel secara default.
+`vercel.json` mengunci Vercel Functions ke region `sin1` (Singapura) agar dekat
+dengan pengguna Indonesia dan proyek Supabase (`ap-southeast-1`).
 
 ---
 

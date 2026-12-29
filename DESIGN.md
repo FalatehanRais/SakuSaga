@@ -280,6 +280,12 @@ bergeser 2px dan shadow mengecil (sensasi ditekan).
 - Navigasi antar halaman aplikasi menampilkan skeleton statis
   `app/(app)/loading.tsx` (judul, 3 kartu, panel) agar perpindahan terasa
   instan; tanpa animasi dan tanpa teks baru selain `t.common.loading`.
+- Link navigasi mem-prefetch boundary seperti biasa; saat hover/touch, prefetch
+  di-upgrade ke payload penuh (`experimental.dynamicOnHover`), dan router
+  cache menyimpan halaman dinamis 30 detik (`experimental.staleTimes.dynamic`)
+  agar tab yang pernah dibuka kembali seketika. Server action tetap
+  `revalidatePath` halaman terkait. Grafik dashboard memuat chunk Recharts
+  secara dinamis setelah panel tampil agar hidrasi awal lebih ringan.
 
 ### Grid umum
 

@@ -403,7 +403,10 @@ memakai primary key user) dengan RLS `auth.uid() = user_id`.
 ## 11. Non-functional requirements
 
 - **Performance:** LCP landing < 2.5s pada 4G; dashboard < 3s; bundle chart
-  hanya dimuat di halaman yang membutuhkan (client component).
+  dimuat dinamis setelah panel dashboard tampil (client component). Vercel
+  Functions dikunci di `sin1` (`vercel.json`) agar dekat pengguna Indonesia dan
+  proyek Supabase (ap-southeast-1); navigasi memakai prefetch penuh saat hover
+  dan router cache 30 detik untuk halaman dinamis.
 - **Security:** RLS aktif; service role tidak pernah di client; validasi Zod di
   server action; cookie session httpOnly dari Supabase.
 - **Accessibility:** target WCAG 2.1 AA; kontras teks perkamen minimal 4.5:1;
