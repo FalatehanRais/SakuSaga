@@ -64,7 +64,7 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
           <article
             data-reveal
             style={{ animationDelay: "60ms" }}
-            className="pixel-panel-dark pixel-panel-3d group relative flex flex-col overflow-hidden p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none sm:p-7"
+            className="pixel-panel-dark pixel-panel-3d group relative flex flex-col overflow-hidden p-5 sm:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="banner banner-red text-[0.6rem]">
@@ -129,7 +129,7 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
                 key={feature.title}
                 data-reveal
                 style={{ animationDelay: `${100 + index * 55}ms` }}
-                className="pixel-panel group flex flex-col p-5 transition-[transform,border-color] duration-150 hover:-translate-y-1 hover:border-gold/70 motion-reduce:transform-none"
+                className="pixel-panel group flex flex-col p-5 transition-[border-color] duration-150 hover:border-gold/70"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="grid size-10 place-items-center border-2 border-pixel-shadow bg-parchment-ink text-parchment shadow-pixel-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:-rotate-3 motion-reduce:transform-none">
@@ -153,7 +153,7 @@ export function FeatureGrid({ t }: { t: Dictionary }) {
         <article
           data-reveal
           style={{ animationDelay: "80ms" }}
-          className="pixel-panel-teal pixel-panel-3d group relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none sm:flex-row sm:items-center sm:p-6"
+          className="pixel-panel-teal pixel-panel-3d group relative mt-5 flex flex-col items-start gap-5 overflow-hidden p-5 sm:flex-row sm:items-center sm:p-6"
         >
           <div className="min-w-0 flex-1">
             <h3 className="flex items-center gap-2 font-heading text-lg">

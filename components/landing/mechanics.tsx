@@ -21,7 +21,7 @@ export function Mechanics({ t }: { t: Dictionary }) {
           <article
             data-reveal
             style={{ animationDelay: "60ms" }}
-            className="pixel-panel pixel-panel-3d group flex flex-col overflow-hidden p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none sm:p-6 lg:col-span-7"
+            className="pixel-panel pixel-panel-3d group flex flex-col overflow-hidden p-5 sm:p-6 lg:col-span-7"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -65,7 +65,7 @@ export function Mechanics({ t }: { t: Dictionary }) {
             <article
               data-reveal
               style={{ animationDelay: "110ms" }}
-              className="pixel-panel group flex flex-col p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none"
+              className="pixel-panel group flex flex-col p-5"
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-heading text-base text-parchment-ink">
@@ -97,7 +97,7 @@ export function Mechanics({ t }: { t: Dictionary }) {
             <article
               data-reveal
               style={{ animationDelay: "160ms" }}
-              className="pixel-panel-dark pixel-panel-3d group flex flex-col p-5 transition-transform duration-150 hover:-translate-y-1 motion-reduce:transform-none"
+              className="pixel-panel-dark pixel-panel-3d group flex flex-col p-5"
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-heading text-base text-foreground">

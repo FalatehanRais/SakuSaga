@@ -765,28 +765,6 @@
   }
 }
 
-@keyframes landing-fade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes header-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes intro-exit {
   from {
     transform: translateY(0);
@@ -859,21 +837,13 @@
   }
 }
 
-/* Landing motion: JS arms the page under the intro overlay, so elements hold
-   at opacity 0 and fade in smoothly instead of flashing from a visible state. */
-.landing-armed [data-reveal]:not(.is-revealed),
-.landing-armed:not(.landing-live) .hero-rise,
-.landing-armed:not(.landing-live) .site-header-drop {
+/* Landing motion: GSAP takes over after hydration. While the intro overlay
+   still covers the page, armed elements wait at opacity 0 so the entrance
+   never flashes from a visible state. */
+.landing-armed .hero-rise,
+.landing-armed .site-header-drop,
+.landing-armed [data-reveal] {
   opacity: 0;
-}
-
-.landing-live .hero-rise,
-[data-reveal].is-revealed {
-  animation: landing-fade 1800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.landing-live .site-header-drop {
-  animation: header-drop 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Unlayered so pause wins over Tailwind's animate-* shorthand utilities. */
@@ -911,9 +881,6 @@
   .animate-shimmer,
   .animate-pulse-soft,
   .animate-rise,
-  .hero-rise,
-  .site-header-drop,
-  [data-reveal].is-revealed,
   .xp-fill,
   .hp-fill,
   .companion-feed-burst {

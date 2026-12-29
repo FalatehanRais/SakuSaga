@@ -179,12 +179,12 @@ Gunakan `text-gold`, `text-xp`, `text-hp` untuk variasi semantik.
 ### Animasi
 
 `animate-float`, `animate-float-slow`, `animate-bob`, `animate-blink`,
-`animate-shimmer`, `animate-rise` (entrance 240ms; `rise-in`), `landing-fade`
-(opacity 0→1 + naik 6px), `header-drop` (opacity 0→1 + turun 8px),
-`confetti-burst` (12 kotak CSS, tanpa style inline) — didefinisikan di
-`@theme`/`globals.css` dan dimatikan di `@media (prefers-reduced-motion:
-reduce)`. Tambahkan `motion-pause` pada elemen ambient agar berhenti saat
-hover/focus.
+`animate-shimmer`, `animate-rise` (entrance 240ms; `rise-in`), `confetti-burst`
+(12 kotak CSS, tanpa style inline) — didefinisikan di `@theme`/`globals.css` dan
+dimatikan di `@media (prefers-reduced-motion: reduce)`. Tambahkan `motion-pause`
+pada elemen ambient agar berhenti saat hover/focus. Entrance/reveal landing
+memakai **GSAP** (`gsap` + `ScrollTrigger`, dimuat dinamis oleh `LandingMotion`
+setelah hidrasi agar tidak membebani First Load).
 
 - **Intro situs** (`SiteIntro` di `app/page.tsx`): overlay kayu penuh selama
   ~1,5 dtk lalu keluar 240ms (`intro-exit`), bisa dilewati lewat tombol
@@ -200,20 +200,23 @@ hover/focus.
   `.landing-armed` ke `[data-landing-root]` saat hidrasi di bawah overlay,
   sehingga hero, header, dan item `data-reveal` ditahan di `opacity: 0` (tidak
   ada kilatan dari keadaan terlihat). Setelah event/fallback, `.landing-live`
-  ditambahkan: 6 elemen `.hero-rise` dan item in-view menganimasikan
-  `landing-fade` 1800ms (opacity 0→1 + naik 6px, `backwards`, stagger
+  ditambahkan: 6 elemen `.hero-rise` dan item in-view dianimasikan GSAP
+  `fromTo` 1800ms `power3.out` (opacity 0→1 + naik 6px, stagger dari
   `animationDelay` 0–200ms), sedangkan `.site-header-drop` turun halus 8px
   dengan fade 200ms. Jika hidrasi terlambat
   setelah intro CSS selesai (atau elemen intro tidak ada), `LandingMotion` tidak
   memasang `.landing-armed`/`.landing-live` agar konten SSR yang sudah terlihat
   tidak berkedip atau mengulang entrance. Tanpa JS atau reduced-motion, konten
   tetap terlihat statis (tidak ada state tersembunyi di server HTML).
-- **Scroll reveal**: atribut `data-reveal` pada heading/kartu landing
-  menganimasikan `landing-fade` 1800ms (`backwards`) saat `IntersectionObserver`
-  menambahkan `.is-revealed` (sekali per elemen, stagger via `animationDelay`).
-  Selama belum revealed, `.landing-armed` menahannya di `opacity: 0`; elemen
-  yang sudah di viewport saat intro selesai langsung `is-revealed`; tanpa
-  `IntersectionObserver` semua item langsung `is-revealed`.
+- **Scroll reveal & hover GSAP**: atribut `data-reveal` pada heading/kartu
+  landing dianimasikan GSAP 1800ms `power3.out` (opacity 0→1 + naik 6px,
+  stagger via `animationDelay`); item di viewport langsung masuk setelah intro
+  selesai, sisanya dipicu `ScrollTrigger` `once` pada `top 92%`. Elemen
+  interaktif (`article[data-reveal]` dan panel `.pixel-panel-3d[data-reveal]`)
+  mendapat efek hover GSAP: terangkat `-6px` saat `pointerenter` (350ms) dan
+  kembali saat `pointerleave` (450ms), hanya pada perangkat `(hover: hover) and
+  (pointer: fine)`. Bila chunk GSAP gagal dimuat, `.landing-armed` dilepas agar
+  konten tampil statis; reduced-motion tidak memuat GSAP sama sekali.
 - **Ambient pause**: elemen `data-ambient` (float di hero & koin CTA) dijeda
   oleh `IntersectionObserver` saat offscreen (`data-paused="true"`), kelas
   `.landing-page-hidden` saat tab tersembunyi, dan hover/focus di dalam
@@ -224,7 +227,8 @@ hover/focus.
 - **Micro-animation**: hover pada logo, ikon/sprite kartu landing, panah tautan,
   fakta hero, dan tautan footer memakai transisi `duration-150` (translate /
   rotate kecil) dengan `motion-reduce:transform-none`. Kartu fitur/mechanics
-  terangkat `-translate-y-1` (tanpa `hover:scale-*`). Karena Tailwind v4 memakai
+  memakai hover lift GSAP (bukan `hover:scale-*`); warna border tetap CSS.
+  Karena Tailwind v4 memakai
   properti individual `translate`/`rotate`/`scale`, blok reduced-motion global
   juga memaksa ketiganya `none` untuk elemen `.motion-reduce\:transform-none`.
 
