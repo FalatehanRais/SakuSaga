@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito, Pixelify_Sans } from "next/font/google";
 
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { getI18n } from "@/lib/i18n/server";
 
 import "./globals.css";
@@ -54,16 +52,13 @@ export default async function RootLayout({
   return (
     <html lang={locale} className="dark">
       <body className={`${pixel.variable} ${body.variable} font-sans`}>
-        <TooltipProvider delayDuration={200}>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-100 focus:border-2 focus:border-pixel-shadow focus:bg-gold focus:px-4 focus:py-2 focus:font-heading focus:text-[#2a1d16]"
-          >
-            {t.common.skipToContent}
-          </a>
-          {children}
-          <Toaster position="top-center" closeButton />
-        </TooltipProvider>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-100 focus:border-2 focus:border-pixel-shadow focus:bg-gold focus:px-4 focus:py-2 focus:font-heading focus:text-[#2a1d16]"
+        >
+          {t.common.skipToContent}
+        </a>
+        {children}
       </body>
     </html>
   );

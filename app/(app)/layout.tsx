@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { Toaster } from "@/components/ui/sonner";
 import { getViewer } from "@/lib/data/profile";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -16,13 +17,16 @@ export default async function AppLayout({
   }
 
   return (
-    <AppShell
-      t={t}
-      locale={locale}
-      demo={viewer.demo}
-      player={viewer.player}
-    >
-      {children}
-    </AppShell>
+    <>
+      <AppShell
+        t={t}
+        locale={locale}
+        demo={viewer.demo}
+        player={viewer.player}
+      >
+        {children}
+      </AppShell>
+      <Toaster position="top-center" closeButton />
+    </>
   );
 }
