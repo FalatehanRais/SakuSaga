@@ -869,7 +869,7 @@
 
 .landing-live .hero-rise,
 [data-reveal].is-revealed {
-  animation: landing-fade 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: landing-fade 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .landing-live .site-header-drop {

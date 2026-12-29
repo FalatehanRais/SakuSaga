@@ -201,7 +201,7 @@ hover/focus.
   sehingga hero, header, dan item `data-reveal` ditahan di `opacity: 0` (tidak
   ada kilatan dari keadaan terlihat). Setelah event/fallback, `.landing-live`
   ditambahkan: 6 elemen `.hero-rise` dan item in-view menganimasikan
-  `landing-fade` 480ms (opacity 0→1 + naik 6px, `backwards`, stagger
+  `landing-fade` 900ms (opacity 0→1 + naik 6px, `backwards`, stagger
   `animationDelay` 0–200ms), sedangkan `.site-header-drop` turun halus 8px
   dengan fade 200ms. Jika hidrasi terlambat
   setelah intro CSS selesai (atau elemen intro tidak ada), `LandingMotion` tidak
@@ -209,7 +209,7 @@ hover/focus.
   tidak berkedip atau mengulang entrance. Tanpa JS atau reduced-motion, konten
   tetap terlihat statis (tidak ada state tersembunyi di server HTML).
 - **Scroll reveal**: atribut `data-reveal` pada heading/kartu landing
-  menganimasikan `landing-fade` 480ms (`backwards`) saat `IntersectionObserver`
+  menganimasikan `landing-fade` 900ms (`backwards`) saat `IntersectionObserver`
   menambahkan `.is-revealed` (sekali per elemen, stagger via `animationDelay`).
   Selama belum revealed, `.landing-armed` menahannya di `opacity: 0`; elemen
   yang sudah di viewport saat intro selesai langsung `is-revealed`; tanpa
