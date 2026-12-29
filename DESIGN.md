@@ -183,8 +183,10 @@ Gunakan `text-gold`, `text-xp`, `text-hp` untuk variasi semantik.
 (12 kotak CSS, tanpa style inline) — didefinisikan di `@theme`/`globals.css` dan
 dimatikan di `@media (prefers-reduced-motion: reduce)`. Tambahkan `motion-pause`
 pada elemen ambient agar berhenti saat hover/focus. Entrance/reveal landing
-memakai **GSAP** (`gsap` + `ScrollTrigger`, dimuat dinamis oleh `LandingMotion`
-setelah hidrasi agar tidak membebani First Load).
+memakai **GSAP** (`gsap` + `ScrollTrigger` + `Draggable` + `CustomEase`, dimuat
+dinamis oleh `LandingMotion` setelah hidrasi agar tidak membebani First Load).
+Dua ease kustom didaftarkan: `sakuOut` (`M0,0 C0.16,1 0.3,1 1,1`) untuk reveal
+dan `sakuLift` (`M0,0 C0.34,1 0.64,1 1,1`) untuk hover/interaksi.
 
 - **Intro situs** (`SiteIntro` di `app/page.tsx`): overlay kayu penuh selama
   ~1,5 dtk lalu keluar 240ms (`intro-exit`), bisa dilewati lewat tombol
@@ -201,7 +203,7 @@ setelah hidrasi agar tidak membebani First Load).
   sehingga hero, header, dan item `data-reveal` ditahan di `opacity: 0` (tidak
   ada kilatan dari keadaan terlihat). Setelah event/fallback, `.landing-live`
   ditambahkan: 6 elemen `.hero-rise` dan item in-view dianimasikan GSAP
-  `fromTo` 1800ms `power3.out` (opacity 0→1 + naik 6px, stagger dari
+  `fromTo` 1800ms `sakuOut` (opacity 0→1 + naik 6px, stagger dari
   `animationDelay` 0–200ms), sedangkan `.site-header-drop` turun halus 8px
   dengan fade 200ms. Jika hidrasi terlambat
   setelah intro CSS selesai (atau elemen intro tidak ada), `LandingMotion` tidak
@@ -209,7 +211,7 @@ setelah hidrasi agar tidak membebani First Load).
   tidak berkedip atau mengulang entrance. Tanpa JS atau reduced-motion, konten
   tetap terlihat statis (tidak ada state tersembunyi di server HTML).
 - **Scroll reveal & hover GSAP**: atribut `data-reveal` pada heading/kartu
-  landing dianimasikan GSAP 1800ms `power3.out` (opacity 0→1 + naik 6px,
+  landing dianimasikan GSAP 1800ms `sakuOut` (opacity 0→1 + naik 6px,
   stagger via `animationDelay`); item di viewport langsung masuk setelah intro
   selesai, sisanya dipicu `ScrollTrigger` `once` pada `top 92%`. Elemen
   interaktif (`article[data-reveal]` dan panel `.pixel-panel-3d[data-reveal]`)
@@ -217,6 +219,17 @@ setelah hidrasi agar tidak membebani First Load).
   kembali saat `pointerleave` (450ms), hanya pada perangkat `(hover: hover) and
   (pointer: fine)`. Bila chunk GSAP gagal dimuat, `.landing-armed` dilepas agar
   konten tampil statis; reduced-motion tidak memuat GSAP sama sekali.
+- **Peta petualangan horizontal** (`AdventureScroll`, `data-adventure-scroll`):
+  track 5 kartu fitur (`feature1`–`feature5`). Di layar ≥900px `ScrollTrigger`
+  mem-`pin` section setinggi `100svh` dan men-scrub `x` track sejauh
+  `scrollWidth - viewport` (`scrub: 0.8`, `ease: "none"`) mengikuti scroll
+  vertikal; rail progres mengisi dan knob bergeser sesuai progress. `Draggable`
+  dipakai dua kali: drag di area kartu (proxy tak terlihat) memetakan delta
+  horizontal ke posisi scroll pin sehingga glide tetap diatur scrub, dan knob
+  rail dapat diseret langsung (`bounds: rail`) untuk melompat ke progress
+  tertentu. Di bawah 900px/tanpa JS/reduced-motion, section kembali menjadi
+  scroller horizontal native (`overflow-x: auto`, `scroll-snap-type: x
+  proximity`) tanpa pin dan tanpa GSAP; lebar dokumen tidak ikut melebar.
 - **Ambient pause**: elemen `data-ambient` (float di hero & koin CTA) dijeda
   oleh `IntersectionObserver` saat offscreen (`data-paused="true"`), kelas
   `.landing-page-hidden` saat tab tersembunyi, dan hover/focus di dalam
@@ -238,6 +251,7 @@ setelah hidrasi agar tidak membebani First Load).
 
 | Komponen | Lokasi | Catatan |
 | --- | --- | --- |
+| `AdventureScroll` | `components/landing/adventure-scroll.tsx` | Jalur horizontal kartu fitur; pinned + Draggable oleh GSAP di desktop, scroller native di mobile |
 | `PageHeader` | `components/page-header.tsx` | Meta kecil + judul + deskripsi + actions |
 | `PixelSprite` | `components/pixel/pixel-sprite.tsx` | Sprite SVG inline: coin, slime, chest, star, skull, potion, heart. Ukuran via prop `size` |
 | `DemoButton` | `components/demo-button.tsx` | Tombol aksi demo yang memunculkan toast, bukan mutasi data |

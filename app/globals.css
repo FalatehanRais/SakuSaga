@@ -837,6 +837,46 @@
   }
 }
 
+/* Horizontal adventure showcase. Falls back to native sideways scrolling;
+   GSAP pins the section and scrubs the track on desktop. */
+.adventure-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.adventure-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.adventure-card {
+  scroll-snap-align: center;
+}
+
+.adventure-pinned .adventure-viewport {
+  overflow: hidden;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.adventure-pinned [data-adventure-card] {
+  cursor: grab;
+}
+
+.adventure-pinned[data-dragging="true"] [data-adventure-card] {
+  cursor: grabbing;
+}
+
+@media (min-width: 900px) {
+  .adventure-section {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 /* Landing motion: GSAP takes over after hydration. While the intro overlay
    still covers the page, armed elements wait at opacity 0 so the entrance
    never flashes from a visible state. */

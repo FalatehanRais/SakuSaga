@@ -1,3 +1,4 @@
+import { AdventureScroll } from "@/components/landing/adventure-scroll";
 import { CtaBanner } from "@/components/landing/cta-banner";
 import { FeatureGrid } from "@/components/landing/feature-grid";
 import { Hero } from "@/components/landing/hero";
@@ -30,6 +31,7 @@ export default async function HomePage() {
         <FeatureGrid t={t} />
         <HowItWorks t={t} />
         <Mechanics t={t} />
+        <AdventureScroll t={t} />
         <CtaBanner t={t} />
       </main>
       <SiteFooter t={t} />

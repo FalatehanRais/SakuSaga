@@ -138,6 +138,11 @@ export const en: Dictionary = {
     mechanicsTitle: "A loop that keeps you coming back",
     mechanicsSubtitle:
       "Real progress, virtual rewards, genuine impact.",
+    showcaseEyebrow: "Adventure Map",
+    showcaseTitle: "One screen, many chapters",
+    showcaseSubtitle:
+      "Drag across the feature map to see every system that travels with you.",
+    showcaseHint: "Drag or scroll sideways to explore",
     mechXpTitle: "XP & Levels",
     mechXpDesc:
       "Every healthy financial action grants XP. Level up to unlock new features.",

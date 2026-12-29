@@ -136,6 +136,11 @@ export const id = {
     mechanicsTitle: "Loop yang bikin nagih",
     mechanicsSubtitle:
       "Progres nyata, hadiah virtual, dampak yang sungguhan.",
+    showcaseEyebrow: "Peta Petualangan",
+    showcaseTitle: "Satu layar, banyak bab",
+    showcaseSubtitle:
+      "Geser peta fitur untuk melihat semua sistem yang menemanimu.",
+    showcaseHint: "Seret atau scroll ke samping untuk menjelajah",
     mechXpTitle: "XP & Level",
     mechXpDesc:
       "Setiap aksi finansial yang sehat menambah XP. Naik level untuk membuka fitur baru.",

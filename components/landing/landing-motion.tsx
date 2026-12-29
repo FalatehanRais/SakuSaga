@@ -9,7 +9,7 @@ const INTRO_FALLBACK_MS = 2600;
 
 // Entrance timing shared by hero items and scroll-revealed sections.
 const REVEAL_DURATION = 1.8;
-const REVEAL_EASE = "power3.out";
+const REVEAL_EASE = "sakuOut";
 const REVEAL_OFFSET = 6;
 
 // Interactive panels get a GSAP hover lift on top of the reveal.
@@ -17,7 +17,11 @@ const HOVER_TARGET_SELECTOR = "article[data-reveal], .pixel-panel-3d[data-reveal
 const HOVER_LIFT = -6;
 const HOVER_IN_DURATION = 0.35;
 const HOVER_OUT_DURATION = 0.45;
-const HOVER_EASE = "power3.out";
+const HOVER_EASE = "sakuLift";
+
+// CustomEase curves: quick pixel snap into a long, smooth settle.
+const OUT_EASE_PATH = "M0,0 C0.16,1 0.3,1 1,1";
+const LIFT_EASE_PATH = "M0,0 C0.34,1 0.64,1 1,1";
 
 function readDelaySeconds(element: HTMLElement) {
   const raw = getComputedStyle(element).animationDelay;
@@ -66,15 +70,26 @@ export function LandingMotion() {
       root.classList.add("landing-live");
 
       try {
-        const [gsapModule, scrollTriggerModule] = await Promise.all([
+        const [
+          gsapModule,
+          scrollTriggerModule,
+          customEaseModule,
+          draggableModule,
+        ] = await Promise.all([
           import("gsap"),
           import("gsap/ScrollTrigger"),
+          import("gsap/CustomEase"),
+          import("gsap/Draggable"),
         ]);
         if (disposed) return;
 
         const gsap = gsapModule.gsap;
         const { ScrollTrigger } = scrollTriggerModule;
-        gsap.registerPlugin(ScrollTrigger);
+        const { CustomEase } = customEaseModule;
+        const { Draggable } = draggableModule;
+        gsap.registerPlugin(ScrollTrigger, CustomEase, Draggable);
+        CustomEase.create("sakuOut", OUT_EASE_PATH);
+        CustomEase.create("sakuLift", LIFT_EASE_PATH);
 
         const inView = (element: HTMLElement) => {
           const rect = element.getBoundingClientRect();
@@ -176,6 +191,142 @@ export function LandingMotion() {
             }
           }
         }, root);
+
+        const adventureMedia = gsap.matchMedia();
+        listenerCleanups.push(() => adventureMedia.revert());
+        adventureMedia.add("(min-width: 900px)", () => {
+          const section = root.querySelector<HTMLElement>(
+            "[data-adventure-scroll]",
+          );
+          const viewport = root.querySelector<HTMLElement>(
+            "[data-adventure-viewport]",
+          );
+          const track = root.querySelector<HTMLElement>(
+            "[data-adventure-track]",
+          );
+          const rail =
+            root.querySelector<HTMLElement>("[data-adventure-rail]");
+          const knob =
+            root.querySelector<HTMLElement>("[data-adventure-knob]");
+          const fill = root.querySelector<HTMLElement>(
+            "[data-adventure-progress]",
+          );
+          if (!section || !viewport || !track || !rail || !knob) return;
+
+          section.classList.add("adventure-pinned");
+
+          let progress = 0;
+          let knobDragging = false;
+
+          const getDistance = () =>
+            Math.max(0, track.scrollWidth - viewport.clientWidth);
+          const getTravel = () =>
+            Math.max(0, rail.clientWidth - knob.offsetWidth);
+          const setProgressVisual = (value: number) => {
+            const clamped = Math.min(1, Math.max(0, value));
+            gsap.set(knob, { x: clamped * getTravel() });
+            if (fill) gsap.set(fill, { scaleX: clamped });
+          };
+
+          const tween = gsap.to(track, {
+            x: () => -getDistance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: () => "+=" + Math.max(1, getDistance()),
+              pin: true,
+              scrub: 0.8,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                progress = self.progress;
+                if (!knobDragging) setProgressVisual(progress);
+              },
+              onRefresh: (self) => {
+                progress = self.progress;
+                if (!knobDragging) setProgressVisual(progress);
+              },
+            },
+          });
+          const trigger = tween.scrollTrigger;
+          if (!trigger) return;
+          setProgressVisual(0);
+
+          const goToProgress = (value: number) => {
+            const clamped = Math.min(1, Math.max(0, value));
+            progress = clamped;
+            window.scrollTo(
+              0,
+              trigger.start + clamped * (trigger.end - trigger.start),
+            );
+          };
+
+          // Dragging the cards delegates to the pinned scroll position, so
+          // ScrollTrigger's scrub keeps the horizontal glide smooth.
+          const proxy = document.createElement("div");
+          proxy.setAttribute("aria-hidden", "true");
+          proxy.style.cssText =
+            "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;";
+          document.body.appendChild(proxy);
+
+          let lastDragX: number | null = null;
+          const viewportDrag = Draggable.create(proxy, {
+            trigger: viewport,
+            type: "x",
+            allowContextMenu: true,
+            onPress() {
+              lastDragX = this.x;
+            },
+            onDragStart() {
+              section.dataset.dragging = "true";
+              lastDragX = this.x;
+            },
+            onDrag() {
+              if (lastDragX === null) {
+                lastDragX = this.x;
+                return;
+              }
+              const delta = this.x - lastDragX;
+              lastDragX = this.x;
+              const distance = getDistance();
+              if (distance <= 0) return;
+              goToProgress(progress - delta / distance);
+            },
+            onDragEnd() {
+              delete section.dataset.dragging;
+              lastDragX = null;
+            },
+          });
+
+          const knobDrag = Draggable.create(knob, {
+            type: "x",
+            bounds: rail,
+            onDragStart() {
+              knobDragging = true;
+            },
+            onDrag() {
+              const travel = getTravel();
+              if (travel <= 0) return;
+              goToProgress(this.x / travel);
+            },
+            onDragEnd() {
+              knobDragging = false;
+              setProgressVisual(progress);
+            },
+          });
+
+          return () => {
+            for (const instance of [...viewportDrag, ...knobDrag]) {
+              instance.kill();
+            }
+            proxy.remove();
+            delete section.dataset.dragging;
+            section.classList.remove("adventure-pinned");
+          };
+        });
+
+        ScrollTrigger.refresh();
       } catch {
         // Without GSAP (chunk error/offline), show the content statically.
         root.classList.remove("landing-armed");
