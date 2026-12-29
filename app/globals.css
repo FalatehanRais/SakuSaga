@@ -765,10 +765,21 @@
   }
 }
 
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes header-drop {
   from {
     opacity: 0;
-    transform: translateY(-100%);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -858,11 +869,11 @@
 
 .landing-live .hero-rise,
 [data-reveal].is-revealed {
-  animation: rise-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation: landing-fade 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .landing-live .site-header-drop {
-  animation: header-drop 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation: header-drop 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Unlayered so pause wins over Tailwind's animate-* shorthand utilities. */
