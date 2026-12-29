@@ -1,5 +1,8 @@
 import {
+  Egg,
+  Gamepad2,
   HandCoins,
+  PenLine,
   ScrollText,
   Swords,
   Target,
@@ -61,7 +64,40 @@ export function AdventureScroll({ t }: { t: Dictionary }) {
       desc: t.landing.feature5Desc,
       meter: 40,
     },
+    {
+      index: "06",
+      icon: Egg,
+      sprite: "slime",
+      title: t.landing.feature6Title,
+      desc: t.landing.feature6Desc,
+      meter: 84,
+    },
+    {
+      index: "07",
+      icon: PenLine,
+      sprite: "coin",
+      title: t.landing.step1Title,
+      desc: t.landing.step1Desc,
+      meter: 56,
+    },
+    {
+      index: "08",
+      icon: Gamepad2,
+      sprite: "skull",
+      title: t.landing.step2Title,
+      desc: t.landing.step2Desc,
+      meter: 72,
+    },
+    {
+      index: "09",
+      icon: TrendingUp,
+      sprite: "star",
+      title: t.landing.step3Title,
+      desc: t.landing.step3Desc,
+      meter: 92,
+    },
   ];
+  const lastIndex = String(cards.length).padStart(2, "0");
 
   return (
     <section
@@ -124,7 +160,7 @@ export function AdventureScroll({ t }: { t: Dictionary }) {
                     />
                   </div>
                   <p className="mt-1.5 font-heading text-[0.55rem] tracking-[0.14em] text-parchment-muted uppercase">
-                    {card.index} / 05
+                    {card.index} / {lastIndex}
                   </p>
                 </div>
                 <PixelSprite name={card.sprite} size={40} />
@@ -160,7 +196,7 @@ export function AdventureScroll({ t }: { t: Dictionary }) {
             </div>
           </div>
           <span className="font-number text-xs font-bold text-parchment-muted">
-            05
+            {lastIndex}
           </span>
         </div>
         <p className="text-center font-heading text-[0.6rem] tracking-[0.14em] text-muted-foreground uppercase">

@@ -220,7 +220,8 @@ dan `sakuLift` (`M0,0 C0.34,1 0.64,1 1,1`) untuk hover/interaksi.
   (pointer: fine)`. Bila chunk GSAP gagal dimuat, `.landing-armed` dilepas agar
   konten tampil statis; reduced-motion tidak memuat GSAP sama sekali.
 - **Peta petualangan horizontal** (`AdventureScroll`, `data-adventure-scroll`):
-  track 5 kartu fitur (`feature1`–`feature5`). Di layar ≥900px `ScrollTrigger`
+  track 9 kartu (6 fitur `feature1`–`feature6` + 3 langkah `step1`–`step3`).
+  Di layar ≥900px `ScrollTrigger`
   mem-`pin` section setinggi `100svh` dan men-scrub `x` track sejauh
   `scrollWidth - viewport` (`scrub: 0.8`, `ease: "none"`) mengikuti scroll
   vertikal; rail progres mengisi dan knob bergeser sesuai progress. `Draggable`
