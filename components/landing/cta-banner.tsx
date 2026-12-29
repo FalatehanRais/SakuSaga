@@ -7,7 +7,7 @@ import type { Dictionary } from "@/lib/i18n";
 
 export function CtaBanner({ t }: { t: Dictionary }) {
   return (
-    <section className="pb-20 sm:pb-24">
+    <section className="py-20 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div
           className="pixel-panel-dark pixel-panel-3d ambient-host group relative overflow-hidden"
@@ -18,7 +18,7 @@ export function CtaBanner({ t }: { t: Dictionary }) {
             className="pixel-grid-bg absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_right,black,transparent_72%)]"
           />
 
-          <div className="relative grid gap-8 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+          <div className="relative grid gap-8 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-10">
             <div className="min-w-0">
               <span className="banner banner-red text-[0.6rem]">
                 {t.landing.seasonLabel}
@@ -44,31 +44,38 @@ export function CtaBanner({ t }: { t: Dictionary }) {
 
             <div
               aria-hidden
-              className="relative mx-auto flex w-full max-w-xs items-end justify-center pb-2 md:justify-end"
+              className="relative mx-auto flex w-full max-w-[260px] items-center justify-center md:mx-0 md:justify-self-end lg:max-w-[300px]"
             >
-              <div className="pixel-panel relative z-10 translate-x-2 px-4 py-3 shadow-pixel-lg transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transform-none">
-                <PixelSprite name="chest" size={112} className="pixelated" />
-              </div>
-              <span
-                data-ambient
-                className="pointer-events-none absolute top-2 left-2 z-20 animate-float-slow"
-              >
+              <div className="relative w-full">
+                <div className="pixel-grid-bg absolute -inset-3 border-2 border-dashed border-gold/25" />
+                <div className="pixel-panel relative z-10 flex items-center justify-center px-4 py-5 shadow-pixel-lg transition-transform duration-150 group-hover:-translate-y-1 motion-reduce:transform-none">
+                  <PixelSprite
+                    name="chest"
+                    size={120}
+                    className="pixelated"
+                  />
+                </div>
+                <span
+                  data-ambient
+                  className="pointer-events-none absolute -top-5 -left-4 z-20 animate-float-slow"
+                >
+                  <PixelSprite
+                    name="coin"
+                    size={32}
+                    className="drop-shadow-[3px_3px_0_rgba(0,0,0,0.45)]"
+                  />
+                </span>
                 <PixelSprite
                   name="coin"
-                  size={34}
-                  className="drop-shadow-[3px_3px_0_rgba(0,0,0,0.45)]"
+                  size={24}
+                  className="absolute -top-3 -right-4 z-20 rotate-12 drop-shadow-[2px_2px_0_rgba(0,0,0,0.45)] transition-transform duration-150 group-hover:rotate-[24deg] motion-reduce:transform-none"
                 />
-              </span>
-              <PixelSprite
-                name="coin"
-                size={24}
-                className="absolute top-12 right-3 z-20 rotate-12 drop-shadow-[2px_2px_0_rgba(0,0,0,0.45)] transition-transform duration-150 group-hover:rotate-[24deg] motion-reduce:transform-none"
-              />
-              <PixelSprite
-                name="star"
-                size={28}
-                className="absolute bottom-0 left-8 z-20 opacity-90 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-12 motion-reduce:transform-none"
-              />
+                <PixelSprite
+                  name="star"
+                  size={28}
+                  className="absolute -bottom-4 -left-2 z-20 opacity-90 drop-shadow-[2px_2px_0_rgba(0,0,0,0.45)] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-12 motion-reduce:transform-none"
+                />
+              </div>
             </div>
           </div>
         </div>
