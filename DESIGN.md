@@ -228,9 +228,12 @@ dan `sakuLift` (`M0,0 C0.34,1 0.64,1 1,1`) untuk hover/interaksi.
   dipakai dua kali: drag di area kartu (proxy tak terlihat) memetakan delta
   horizontal ke posisi scroll pin sehingga glide tetap diatur scrub, dan knob
   rail dapat diseret langsung (`bounds: rail`) untuk melompat ke progress
-  tertentu. Di bawah 900px/tanpa JS/reduced-motion, section kembali menjadi
-  scroller horizontal native (`overflow-x: auto`, `scroll-snap-type: x
-  proximity`) tanpa pin dan tanpa GSAP; lebar dokumen tidak ikut melebar.
+  tertentu. Di bawah 900px scroller tetap native (`overflow-x: auto`,
+  `scroll-snap-type: x proximity`) tanpa pin; `Draggable` tetap memasang drag
+  kartu (memetakan delta ke `scrollLeft`) dan drag knob + tap rail untuk lompat
+  ke progress, sementara rail/knob disinkronkan dari event `scroll` viewport.
+  Tanpa JS/reduced-motion, scroller native tetap bisa di-scroll dan lebar
+  dokumen tidak ikut melebar.
 - **Ambient pause**: elemen `data-ambient` (float di hero & koin CTA) dijeda
   oleh `IntersectionObserver` saat offscreen (`data-paused="true"`), kelas
   `.landing-page-hidden` saat tab tersembunyi, dan hover/focus di dalam

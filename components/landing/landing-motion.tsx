@@ -192,34 +192,37 @@ export function LandingMotion() {
           }
         }, root);
 
-        const adventureMedia = gsap.matchMedia();
-        listenerCleanups.push(() => adventureMedia.revert());
-        adventureMedia.add("(min-width: 900px)", () => {
-          const section = root.querySelector<HTMLElement>(
-            "[data-adventure-scroll]",
-          );
-          const viewport = root.querySelector<HTMLElement>(
-            "[data-adventure-viewport]",
-          );
-          const track = root.querySelector<HTMLElement>(
-            "[data-adventure-track]",
-          );
-          const rail =
-            root.querySelector<HTMLElement>("[data-adventure-rail]");
-          const knob =
-            root.querySelector<HTMLElement>("[data-adventure-knob]");
-          const fill = root.querySelector<HTMLElement>(
-            "[data-adventure-progress]",
-          );
-          if (!section || !viewport || !track || !rail || !knob) return;
+        const adventureSection = root.querySelector<HTMLElement>(
+          "[data-adventure-scroll]",
+        );
+        const adventureViewport = root.querySelector<HTMLElement>(
+          "[data-adventure-viewport]",
+        );
+        const adventureTrack = root.querySelector<HTMLElement>(
+          "[data-adventure-track]",
+        );
+        const adventureRail =
+          root.querySelector<HTMLElement>("[data-adventure-rail]");
+        const adventureKnob =
+          root.querySelector<HTMLElement>("[data-adventure-knob]");
+        const adventureFill = root.querySelector<HTMLElement>(
+          "[data-adventure-progress]",
+        );
 
-          section.classList.add("adventure-pinned");
+        if (
+          adventureSection &&
+          adventureViewport &&
+          adventureTrack &&
+          adventureRail &&
+          adventureKnob
+        ) {
+          const section = adventureSection;
+          const viewport = adventureViewport;
+          const track = adventureTrack;
+          const rail = adventureRail;
+          const knob = adventureKnob;
+          const fill = adventureFill;
 
-          let progress = 0;
-          let knobDragging = false;
-
-          const getDistance = () =>
-            Math.max(0, track.scrollWidth - viewport.clientWidth);
           const getTravel = () =>
             Math.max(0, rail.clientWidth - knob.offsetWidth);
           const setProgressVisual = (value: number) => {
@@ -228,103 +231,227 @@ export function LandingMotion() {
             if (fill) gsap.set(fill, { scaleX: clamped });
           };
 
-          const tween = gsap.to(track, {
-            x: () => -getDistance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: () => "+=" + Math.max(1, getDistance()),
-              pin: true,
-              scrub: 0.8,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                progress = self.progress;
-                if (!knobDragging) setProgressVisual(progress);
+          const adventureMedia = gsap.matchMedia();
+          listenerCleanups.push(() => adventureMedia.revert());
+
+          adventureMedia.add("(min-width: 900px)", () => {
+            section.classList.add("adventure-pinned");
+
+            let progress = 0;
+            let knobDragging = false;
+
+            const getDistance = () =>
+              Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+            const tween = gsap.to(track, {
+              x: () => -getDistance(),
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: () => "+=" + Math.max(1, getDistance()),
+                pin: true,
+                scrub: 0.8,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                  progress = self.progress;
+                  if (!knobDragging) setProgressVisual(progress);
+                },
+                onRefresh: (self) => {
+                  progress = self.progress;
+                  if (!knobDragging) setProgressVisual(progress);
+                },
               },
-              onRefresh: (self) => {
-                progress = self.progress;
-                if (!knobDragging) setProgressVisual(progress);
-              },
-            },
-          });
-          const trigger = tween.scrollTrigger;
-          if (!trigger) return;
-          setProgressVisual(0);
+            });
+            const trigger = tween.scrollTrigger;
+            if (!trigger) return;
+            setProgressVisual(0);
 
-          const goToProgress = (value: number) => {
-            const clamped = Math.min(1, Math.max(0, value));
-            progress = clamped;
-            window.scrollTo(
-              0,
-              trigger.start + clamped * (trigger.end - trigger.start),
-            );
-          };
+            const goToProgress = (value: number) => {
+              const clamped = Math.min(1, Math.max(0, value));
+              progress = clamped;
+              window.scrollTo(
+                0,
+                trigger.start + clamped * (trigger.end - trigger.start),
+              );
+            };
 
-          // Dragging the cards delegates to the pinned scroll position, so
-          // ScrollTrigger's scrub keeps the horizontal glide smooth.
-          const proxy = document.createElement("div");
-          proxy.setAttribute("aria-hidden", "true");
-          proxy.style.cssText =
-            "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;";
-          document.body.appendChild(proxy);
+            // Dragging the cards delegates to the pinned scroll position, so
+            // ScrollTrigger's scrub keeps the horizontal glide smooth.
+            const proxy = document.createElement("div");
+            proxy.setAttribute("aria-hidden", "true");
+            proxy.style.cssText =
+              "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;";
+            document.body.appendChild(proxy);
 
-          let lastDragX: number | null = null;
-          const viewportDrag = Draggable.create(proxy, {
-            trigger: viewport,
-            type: "x",
-            allowContextMenu: true,
-            onPress() {
-              lastDragX = this.x;
-            },
-            onDragStart() {
-              section.dataset.dragging = "true";
-              lastDragX = this.x;
-            },
-            onDrag() {
-              if (lastDragX === null) {
+            let lastDragX: number | null = null;
+            const viewportDrag = Draggable.create(proxy, {
+              trigger: viewport,
+              type: "x",
+              allowContextMenu: true,
+              onPress() {
                 lastDragX = this.x;
-                return;
+              },
+              onDragStart() {
+                section.dataset.dragging = "true";
+                lastDragX = this.x;
+              },
+              onDrag() {
+                if (lastDragX === null) {
+                  lastDragX = this.x;
+                  return;
+                }
+                const delta = this.x - lastDragX;
+                lastDragX = this.x;
+                const distance = getDistance();
+                if (distance <= 0) return;
+                goToProgress(progress - delta / distance);
+              },
+              onDragEnd() {
+                delete section.dataset.dragging;
+                lastDragX = null;
+              },
+            });
+
+            const knobDrag = Draggable.create(knob, {
+              type: "x",
+              bounds: rail,
+              onDragStart() {
+                knobDragging = true;
+              },
+              onDrag() {
+                const travel = getTravel();
+                if (travel <= 0) return;
+                goToProgress(this.x / travel);
+              },
+              onDragEnd() {
+                knobDragging = false;
+                setProgressVisual(progress);
+              },
+            });
+
+            return () => {
+              for (const instance of [...viewportDrag, ...knobDrag]) {
+                instance.kill();
               }
-              const delta = this.x - lastDragX;
-              lastDragX = this.x;
+              proxy.remove();
+              delete section.dataset.dragging;
+              section.classList.remove("adventure-pinned");
+            };
+          });
+
+          // Mobile / narrow screens keep virtual scrolling in the viewport,
+          // but the rail knob and card dragging stay wired to that scroll so
+          // the slider below the cards responds to touch as well.
+          adventureMedia.add("(max-width: 899px)", () => {
+            section.classList.add("adventure-native");
+
+            let progress = 0;
+            let knobDragging = false;
+
+            const getDistance = () =>
+              Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+            const syncFromScroll = () => {
+              const distance = getDistance();
+              progress = distance > 0 ? viewport.scrollLeft / distance : 0;
+              if (!knobDragging) setProgressVisual(progress);
+            };
+
+            viewport.addEventListener("scroll", syncFromScroll, {
+              passive: true,
+            });
+            window.addEventListener("resize", syncFromScroll);
+            syncFromScroll();
+
+            const jumpToRatio = (ratio: number) => {
               const distance = getDistance();
               if (distance <= 0) return;
-              goToProgress(progress - delta / distance);
-            },
-            onDragEnd() {
-              delete section.dataset.dragging;
-              lastDragX = null;
-            },
-          });
+              const target = Math.min(1, Math.max(0, ratio)) * distance;
+              viewport.scrollTo({ left: target, behavior: "smooth" });
+            };
 
-          const knobDrag = Draggable.create(knob, {
-            type: "x",
-            bounds: rail,
-            onDragStart() {
-              knobDragging = true;
-            },
-            onDrag() {
+            const onRailPointerDown = (event: PointerEvent) => {
+              if (
+                event.target instanceof Node &&
+                (event.target === knob || knob.contains(event.target))
+              ) {
+                return;
+              }
               const travel = getTravel();
               if (travel <= 0) return;
-              goToProgress(this.x / travel);
-            },
-            onDragEnd() {
-              knobDragging = false;
-              setProgressVisual(progress);
-            },
-          });
+              const rect = rail.getBoundingClientRect();
+              jumpToRatio(
+                (event.clientX - rect.left - knob.offsetWidth / 2) / travel,
+              );
+            };
+            rail.addEventListener("pointerdown", onRailPointerDown);
 
-          return () => {
-            for (const instance of [...viewportDrag, ...knobDrag]) {
-              instance.kill();
-            }
-            proxy.remove();
-            delete section.dataset.dragging;
-            section.classList.remove("adventure-pinned");
-          };
-        });
+            const proxy = document.createElement("div");
+            proxy.setAttribute("aria-hidden", "true");
+            proxy.style.cssText =
+              "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;";
+            document.body.appendChild(proxy);
+
+            let dragStartX = 0;
+            let dragStartScroll = 0;
+            const viewportDrag = Draggable.create(proxy, {
+              trigger: viewport,
+              type: "x",
+              allowContextMenu: true,
+              onPress() {
+                dragStartX = this.x;
+                dragStartScroll = viewport.scrollLeft;
+              },
+              onDragStart() {
+                section.dataset.dragging = "true";
+                dragStartX = this.x;
+                dragStartScroll = viewport.scrollLeft;
+              },
+              onDrag() {
+                viewport.scrollLeft =
+                  dragStartScroll - (this.x - dragStartX);
+              },
+              onDragEnd() {
+                delete section.dataset.dragging;
+              },
+            });
+
+            const knobDrag = Draggable.create(knob, {
+              type: "x",
+              bounds: rail,
+              onDragStart() {
+                knobDragging = true;
+                section.dataset.dragging = "true";
+              },
+              onDrag() {
+                const travel = getTravel();
+                if (travel <= 0) return;
+                const next = Math.min(1, Math.max(0, this.x / travel));
+                progress = next;
+                setProgressVisual(next);
+                viewport.scrollLeft = next * getDistance();
+              },
+              onDragEnd() {
+                knobDragging = false;
+                delete section.dataset.dragging;
+                syncFromScroll();
+              },
+            });
+
+            return () => {
+              viewport.removeEventListener("scroll", syncFromScroll);
+              window.removeEventListener("resize", syncFromScroll);
+              rail.removeEventListener("pointerdown", onRailPointerDown);
+              for (const instance of [...viewportDrag, ...knobDrag]) {
+                instance.kill();
+              }
+              proxy.remove();
+              delete section.dataset.dragging;
+              section.classList.remove("adventure-native");
+            };
+          });
+        }
 
         ScrollTrigger.refresh();
       } catch {

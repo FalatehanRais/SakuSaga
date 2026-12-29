@@ -860,12 +860,23 @@
   user-select: none;
 }
 
-.adventure-pinned [data-adventure-card] {
+.adventure-section[data-dragging="true"] .adventure-viewport {
+  scroll-snap-type: none;
+}
+
+.adventure-pinned [data-adventure-card],
+.adventure-native [data-adventure-card] {
   cursor: grab;
 }
 
-.adventure-pinned[data-dragging="true"] [data-adventure-card] {
+.adventure-pinned[data-dragging="true"] [data-adventure-card],
+.adventure-native[data-dragging="true"] [data-adventure-card] {
   cursor: grabbing;
+}
+
+.adventure-native [data-adventure-rail] {
+  cursor: pointer;
+  touch-action: none;
 }
 
 @media (min-width: 900px) {

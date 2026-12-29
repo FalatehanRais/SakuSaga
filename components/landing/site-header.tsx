@@ -24,7 +24,8 @@ export function SiteHeader({
           className="shrink-0 rounded-sm focus-visible:outline-gold"
           aria-label={t.common.appName}
         >
-          <Logo />
+          <Logo className="hidden sm:inline-flex" />
+          <Logo compact className="sm:hidden" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label={t.nav.main}>
@@ -44,7 +45,7 @@ export function SiteHeader({
               toIndonesian: t.common.switchToIndonesian,
             }}
           />
-          <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
+          <Button asChild variant="ghost" size="sm" className="inline-flex">
             <Link href="/login">{t.common.login}</Link>
           </Button>
           <Button asChild size="sm" className="sm:hidden">

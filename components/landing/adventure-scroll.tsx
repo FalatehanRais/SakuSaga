@@ -177,7 +177,7 @@ export function AdventureScroll({ t }: { t: Dictionary }) {
           </span>
           <div
             data-adventure-rail
-            className="relative h-5 flex-1 border-2 border-pixel-shadow bg-wood-dark shadow-pixel-sm"
+            className="relative h-7 flex-1 border-2 border-pixel-shadow bg-wood-dark shadow-pixel-sm"
           >
             <div
               data-adventure-progress
@@ -188,7 +188,7 @@ export function AdventureScroll({ t }: { t: Dictionary }) {
             <div
               data-adventure-knob
               aria-hidden
-              className="absolute inset-y-0 left-0 w-10 cursor-grab touch-none border-r-2 border-pixel-shadow bg-gold active:cursor-grabbing"
+              className="absolute inset-y-0 left-0 w-11 cursor-grab touch-none border-r-2 border-pixel-shadow bg-gold active:cursor-grabbing"
             >
               <span className="grid h-full place-items-center font-heading text-[0.6rem] text-[#2a1d16]">
                 ↔
